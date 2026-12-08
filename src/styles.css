@@ -547,6 +547,49 @@ button.action.primary:hover {
   margin-bottom: 0.75em;
 }
 
+/* three stations: large lines, joined by a vertical line with a dot each */
+.text-slide.stations ul {
+  list-style: none;
+  margin: 88px 0 0 12px;
+  padding: 0;
+  font-size: 1.9rem;
+}
+
+.text-slide.stations li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 72px 64px;
+}
+
+.text-slide.stations li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.text-slide.stations li::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: calc(0.42em + 20px);
+  bottom: calc(-0.42em);
+  width: 2px;
+  background: var(--border);
+}
+
+.text-slide.stations li:last-child {
+  padding-bottom: 0;
+}
+
+.text-slide.stations li:last-child::after {
+  display: none;
+}
+
 .text-slide .equations {
   font-size: 1rem;
   margin-top: 6px;

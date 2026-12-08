@@ -78,3 +78,17 @@ export function Background() {
     </section>
   );
 }
+
+/** Second slide: the path so far, three stations. */
+export function Path() {
+  return (
+    <section className="text-slide stations">
+      <h2>My background</h2>
+      <ul>
+        <li>Graphic design</li>
+        <li>BSc Physics</li>
+        <li>MSc Physics, focus on computational methods</li>
+      </ul>
+    </section>
+  );
+}

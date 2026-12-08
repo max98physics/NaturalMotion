@@ -9,7 +9,7 @@ import { Model } from "./sections/Model";
 import { Modes } from "./sections/Modes";
 import { Outlook } from "./sections/Outlook";
 import { Standing } from "./sections/Standing";
-import { Background } from "./slides/Background";
+import { Background, Path } from "./slides/Background";
 import { LighthouseStudio, TeneaxDefs, TeneaxFuture, TeneaxGoal, TeneaxProgress } from "./slides/Teneax";
 import { ThesisEddington, ThesisInference, ThesisQuestion, ThesisSimulation, ThesisThreshold } from "./slides/Thesis";
 
@@ -30,8 +30,11 @@ export function App() {
     <>
       <TeneaxDefs />
       <Deck>
-        <Slide title="My background" section={BACKGROUND}>
+        <Slide title="Maximilian Keim" section={BACKGROUND}>
           <Background />
+        </Slide>
+        <Slide title="My background" section={BACKGROUND}>
+          <Path />
         </Slide>
         <Slide title="Thesis: the question" section={BACKGROUND}>
           <ThesisQuestion />
