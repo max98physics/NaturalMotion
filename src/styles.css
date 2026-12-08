@@ -206,12 +206,6 @@ section h2 .num {
   display: none;
 }
 
-/* slides that are still to be written show their notes (development only) */
-.slide .text-slide .placeholder {
-  display: block;
-  max-width: 1100px;
-  margin-top: 40px;
-}
 
 .prose p {
   margin: 0 0 16px;
@@ -497,14 +491,14 @@ button.action.primary:hover {
   max-width: 1000px;
 }
 
-/* ---------- master thesis slides: text beside figures ---------- */
-.thesis .kicker {
+/* ---------- text slides (background, master thesis): text beside figures ---------- */
+.text-slide .kicker {
   color: var(--muted);
   font-size: 0.85rem;
   margin: 0 0 2px;
 }
 
-.thesis .cols {
+.text-slide .cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 64px;
@@ -512,55 +506,74 @@ button.action.primary:hover {
   margin-top: 36px;
 }
 
-.thesis .cols.wide-fig {
+.text-slide .cols.wide-fig {
   grid-template-columns: 0.62fr 1fr;
 }
 
-.thesis .cols.three {
+.text-slide .cols.three {
   grid-template-columns: repeat(3, 1fr);
   gap: 48px;
 }
 
-.thesis ul,
-.thesis ol {
+.text-slide ul,
+.text-slide ol {
   margin: 0;
   padding-left: 1.2em;
   font-size: 1.12rem;
 }
 
-.thesis li {
+.text-slide li {
   margin-bottom: 0.75em;
 }
 
-.thesis .equations {
+/* the opening slide: a few large lines */
+.text-slide.intro ul {
+  margin-top: 44px;
+  padding-left: 0;
+  list-style: none;
+  font-size: 1.55rem;
+}
+
+.text-slide.intro li {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  margin-bottom: 0.9em;
+}
+
+.text-slide.intro li > span:first-child {
+  color: var(--muted);
+}
+
+.text-slide .equations {
   font-size: 1rem;
   margin-top: 6px;
 }
 
-.thesis .fig {
+.text-slide .fig {
   margin: 0;
 }
 
-.thesis ul + .fig {
+.text-slide ul + .fig {
   margin-top: 28px;
   max-width: 660px;
 }
 
 /* the plots have a white background of their own */
-.thesis .fig img {
+.text-slide .fig img {
   display: block;
   width: 100%;
   background: #ffffff;
   border: 1px solid var(--border);
 }
 
-.thesis .pair {
+.text-slide .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 28px;
 }
 
-.thesis .takeaway {
+.text-slide .takeaway {
   margin: 36px 0 0;
   padding-left: 20px;
   border-left: 4px solid var(--ink);

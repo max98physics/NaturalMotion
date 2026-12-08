@@ -26,7 +26,7 @@ function Fig({ src, alt, children }: { src: string; alt: string; children?: Reac
 /** 1: the question and the three tools */
 export function ThesisQuestion() {
   return (
-    <section className="thesis">
+    <section className="text-slide">
       <p className="kicker">Master thesis</p>
       <h2>Universe breaker galaxies</h2>
       <div className="cols">
@@ -57,7 +57,7 @@ export function ThesisQuestion() {
 /** 2: what the Eddington bias is */
 export function ThesisEddington() {
   return (
-    <section className="thesis">
+    <section className="text-slide">
       <p className="kicker">Master thesis</p>
       <h2>What is the Eddington bias?</h2>
       <div className="cols three">
@@ -81,7 +81,7 @@ export function ThesisEddington() {
 /** 3: the simulation */
 export function ThesisSimulation() {
   return (
-    <section className="thesis">
+    <section className="text-slide">
       <p className="kicker">Master thesis · Simulation</p>
       <h2>Can we observe galaxies above the Labbé threshold?</h2>
       <div className="cols">
@@ -110,7 +110,7 @@ export function ThesisSimulation() {
 /** 4: the numerical prediction and the corrected threshold */
 export function ThesisThreshold() {
   return (
-    <section className="thesis">
+    <section className="text-slide">
       <p className="kicker">Master thesis · Numerical prediction</p>
       <h2>Do the breaker galaxies really surpass the breaker line?</h2>
       <div className="cols wide-fig">
@@ -134,7 +134,7 @@ export function ThesisThreshold() {
 /** 5: Bayesian inference and the conclusion */
 export function ThesisInference() {
   return (
-    <section className="thesis">
+    <section className="text-slide">
       <p className="kicker">Master thesis · Bayesian inference</p>
       <h2>From which universe do these galaxies come?</h2>
       <div className="cols wide-fig">

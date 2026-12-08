@@ -1,22 +1,31 @@
-import { Placeholder } from "../components/ui";
-
-/*
- * Opening slide of the talk. It still needs its content; the note lists
- * what to cover and is only shown in development.
- */
-
+/** Opening slide of the talk: who is speaking, in five lines. */
 export function Background() {
   return (
-    <section className="text-slide">
+    <section className="text-slide intro">
+      <p className="kicker">Maximilian Keim</p>
       <h2>My background</h2>
-      <Placeholder
-        points={[
-          "Name, where you are now, what you are applying for",
-          "Studies: where, which degrees, which focus (physics, computational physics)",
-          "What you built along the way: simulation, programming, the incubator project",
-          "One sentence that leads to the master thesis",
-        ]}
-      />
+      <ul>
+        <li>
+          <span>Training</span>
+          <span>Physicist, based in Innsbruck</span>
+        </li>
+        <li>
+          <span>Master</span>
+          <span>Focus on computational physics</span>
+        </li>
+        <li>
+          <span>Thesis</span>
+          <span>Bayesian inference on galaxy candidates from JWST</span>
+        </li>
+        <li>
+          <span>Now</span>
+          <span>TeneaX: a differentiable engine for the inverse design of lenses</span>
+        </li>
+        <li>
+          <span>Next</span>
+          <span>Robot learning: natural motion of muscle-driven arms</span>
+        </li>
+      </ul>
     </section>
   );
 }
