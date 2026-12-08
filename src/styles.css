@@ -169,6 +169,13 @@ section h2 .num {
   display: none;
 }
 
+/* slides that are still to be written show their notes (development only) */
+.slide .text-slide .placeholder {
+  display: block;
+  max-width: 1100px;
+  margin-top: 40px;
+}
+
 .prose p {
   margin: 0 0 16px;
 }

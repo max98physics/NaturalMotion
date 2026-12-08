@@ -9,7 +9,13 @@ import { Model } from "./sections/Model";
 import { Modes } from "./sections/Modes";
 import { Outlook } from "./sections/Outlook";
 import { Standing } from "./sections/Standing";
+import { Background, MasterThesis } from "./slides/Background";
 import { LighthouseStudio, TeneaxDefs, TeneaxFuture, TeneaxGoal, TeneaxProgress } from "./slides/Teneax";
+
+// the three parts of the talk; they form the header on every slide
+const BACKGROUND = "My background";
+const TENEAX = "TeneaX";
+const MOTION = "Natural Motion";
 
 /**
  * The talk, one <Slide> per page. Change the order here.
@@ -23,44 +29,50 @@ export function App() {
     <>
       <TeneaxDefs />
       <Deck>
-        <Slide title="Natural Motion">
-          <Hero />
+        <Slide title="My background" section={BACKGROUND}>
+          <Background />
+        </Slide>
+        <Slide title="Master thesis" section={BACKGROUND}>
+          <MasterThesis />
         </Slide>
 
-        <Slide title="TeneaX: the goal" bare>
+        <Slide title="TeneaX: the goal" section={TENEAX} bare>
           <TeneaxGoal />
         </Slide>
-        <Slide title="Lighthouse Studio" bare>
+        <Slide title="Lighthouse Studio" section={TENEAX} bare>
           <LighthouseStudio />
         </Slide>
-        <Slide title="TeneaX: current progress" bare>
+        <Slide title="TeneaX: current progress" section={TENEAX} bare>
           <TeneaxProgress />
         </Slide>
-        <Slide title="TeneaX: future work" bare>
+        <Slide title="TeneaX: future work" section={TENEAX} bare>
           <TeneaxFuture />
         </Slide>
 
-        <Slide title="Model">
+        <Slide title="Natural Motion" section={MOTION}>
+          <Hero />
+        </Slide>
+        <Slide title="Model" section={MOTION}>
           <Model pressures={pressures} setPressures={setPressures} />
         </Slide>
-        <Slide title="Stability">
+        <Slide title="Stability" section={MOTION}>
           <Standing pressures={pressures} setPressures={setPressures} />
         </Slide>
-        <Slide title="Equilibrium map">
+        <Slide title="Equilibrium map" section={MOTION}>
           <EquilibriumMap pressures={pressures} setPressures={setPressures} />
         </Slide>
-        <Slide title="Energy control">
+        <Slide title="Energy control" section={MOTION}>
           <EnergyPumping />
         </Slide>
-        <Slide title="Funnels">
+        <Slide title="Funnels" section={MOTION}>
           <Funnels />
         </Slide>
 
         {/* the double arm: not part of the talk */}
-        <Slide title="Nonlinear normal modes" hidden>
+        <Slide title="Nonlinear normal modes" section={MOTION} hidden>
           <Modes />
         </Slide>
-        <Slide title="Outlook" hidden>
+        <Slide title="Outlook" section={MOTION} hidden>
           <Outlook />
         </Slide>
       </Deck>

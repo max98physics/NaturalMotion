@@ -9,6 +9,8 @@ const H = 1080;
 interface SlideProps {
   /** Shown in the overview while a hidden slide is not loaded. */
   title: string;
+  /** Part of the talk this slide belongs to; the parts form the header at the top of every slide. */
+  section?: string;
   /** Kept in the deck but skipped by the arrow keys and left out of the PDF. Reachable from the overview. */
   hidden?: boolean;
   /** No padding: the content fills the whole 1920 x 1080 canvas. */
@@ -25,6 +27,7 @@ const isField = (t: EventTarget | null) => t instanceof HTMLElement && (/^(INPUT
 
 /**
  * Shows its <Slide> children one at a time on a fixed 1920 x 1080 canvas that is scaled to the window.
+ * The header on every slide lists the parts of the talk; a click jumps to the first slide of a part.
  *
  * Keys: right / space / page down = next, left / page up = back, Home / End,
  * F = full screen, O or Esc = overview, P = print (save as PDF, one slide per page).
@@ -32,6 +35,11 @@ const isField = (t: EventTarget | null) => t instanceof HTMLElement && (/^(INPUT
 export function Deck({ children }: { children: ReactNode }) {
   const slides = Children.toArray(children).filter((c): c is ReactElement<SlideProps> => isValidElement(c));
   const shown = slides.map((s, i) => (s.props.hidden ? -1 : i)).filter((i) => i >= 0);
+  const sections = [...new Set(slides.map((s) => s.props.section).filter((x): x is string => !!x))];
+  const goSection = (name: string) => {
+    const first = shown.find((i) => slides[i].props.section === name);
+    if (first !== undefined) setCur(first);
+  };
   const fromHash = () => {
     const m = /^#(\d+)$/.exec(window.location.hash);
     return m ? shown[Math.min(shown.length, Math.max(1, +m[1])) - 1] : shown[0];
@@ -133,7 +141,7 @@ export function Deck({ children }: { children: ReactNode }) {
     <>
       <div id="deck">
         {slides.map((s, i) => {
-          const { title, hidden, bare, children: content } = s.props;
+          const { title, section, hidden, bare, children: content } = s.props;
           const active = i === cur;
           const loaded = !hidden || visited.current.has(i);
           return (
@@ -151,6 +159,23 @@ export function Deck({ children }: { children: ReactNode }) {
               }
             >
               <div className={`slide${bare ? " bare" : ""}`}>
+                {sections.length > 0 && (
+                  <nav className={`deck-nav${bare ? " on-dark" : ""}`} aria-label="Parts of the talk">
+                    {sections.map((name) => (
+                      <button
+                        key={name}
+                        className={name === section ? "active" : ""}
+                        aria-current={name === section ? "true" : undefined}
+                        onClick={(e) => {
+                          e.currentTarget.blur();
+                          goSection(name);
+                        }}
+                      >
+                        {name}
+                      </button>
+                    ))}
+                  </nav>
+                )}
                 <SlideActive.Provider value={active && !overview}>
                   {loaded ? content : <p className="slide-title-only">{title}</p>}
                 </SlideActive.Provider>
