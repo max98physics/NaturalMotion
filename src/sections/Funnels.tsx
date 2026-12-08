@@ -59,7 +59,7 @@ export function Funnels() {
 
   const draw = () => {
     const ctx = phase.context();
-    const i = Math.min(run.t.length - 1, Math.round(replay.current / 1e-3));
+    const i = Math.max(0, Math.min(run.t.length - 1, Math.round(replay.current / 1e-3)));
     if (ctx) {
       const f = makeFrame(phase.size.w, phase.size.h, TH, OM);
       drawAxes(ctx, f, pal, { xLabel: "θ [rad]", yLabel: "θ̇ [rad/s]", grid: false });

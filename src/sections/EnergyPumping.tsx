@@ -38,7 +38,7 @@ export function EnergyPumping() {
   const drawStatic = () => {
     const ectx = energyPlot.context();
     if (ectx) {
-      const f = makeFrame(energyPlot.size.w, energyPlot.size.h, [0, T], [0, 1.7], { left: 52, right: 12, top: 10, bottom: 36 });
+      const f = makeFrame(energyPlot.size.w, energyPlot.size.h, [0, T], [0, 1.7], { left: 52, right: 12, top: 10, bottom: 40 });
       drawAxes(ectx, f, pal, { xLabel: "t [s]", yLabel: "E [J]" });
       ectx.save();
       clipToFrame(ectx, f);
@@ -96,7 +96,7 @@ export function EnergyPumping() {
     // replay cursor in the energy plot
     const ectx = energyPlot.size.w ? energyPlot.ref.current?.getContext("2d") : null;
     if (ectx) {
-      const f = makeFrame(energyPlot.size.w, energyPlot.size.h, [0, T], [0, 1.7], { left: 52, right: 12, top: 10, bottom: 36 });
+      const f = makeFrame(energyPlot.size.w, energyPlot.size.h, [0, T], [0, 1.7], { left: 52, right: 12, top: 10, bottom: 40 });
       ectx.strokeStyle = pal.muted;
       ectx.lineWidth = 1;
       ectx.beginPath();

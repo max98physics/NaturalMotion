@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { drawArm } from "../components/drawArm";
 import { PressureSliders } from "../components/PressureSliders";
 import { LegendKey, Placeholder, Readout, Slider, TeX } from "../components/ui";
-import { useAnimationLoop, useCanvas, useVisible } from "../lib/canvas";
+import { pointerPos, useAnimationLoop, useCanvas, useVisible } from "../lib/canvas";
 import { isoline, sampleGrid, strokeSegments } from "../lib/contour";
 import { clipToFrame, drawAxes, drawInvalidBands, fmt, invX, invY, makeFrame, marker, sx, sy, type Frame } from "../lib/plot";
 import { usePalette } from "../lib/theme";
@@ -119,9 +119,9 @@ export function Standing({ pressures, setPressures }: { pressures: Pressures; se
   const onPointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const f = frameRef.current;
     if (!f) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const th = invX(f, e.clientX - rect.left);
-    const om = invY(f, e.clientY - rect.top);
+    const [px, py] = pointerPos(e, phase.size);
+    const th = invX(f, px);
+    const om = invY(f, py);
     if (th < TH[0] || th > TH[1] || om < OM[0] || om > OM[1]) return;
     launch([th, om]);
   };

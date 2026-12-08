@@ -1,0 +1,231 @@
+/* Deck: every slide is a 1920 x 1080 canvas, scaled to the window by --deck-scale. */
+:root {
+  --deck-scale: 1;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+#deck {
+  position: fixed;
+  inset: 0;
+}
+
+.frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(1920px * var(--deck-scale));
+  height: calc(1080px * var(--deck-scale));
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  background: var(--page);
+  /* hidden, not removed: the figures keep their size and stay drawn for the PDF */
+  visibility: hidden;
+}
+
+.frame.active {
+  visibility: visible;
+}
+
+.slide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  padding: 52px 88px 44px;
+  transform: scale(var(--deck-scale));
+  transform-origin: 0 0;
+  background: var(--page);
+  overflow: hidden;
+}
+
+.slide.bare {
+  padding: 0;
+}
+
+.slide-title-only {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ---------- controls ---------- */
+#deck-bar {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  background: var(--page);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.3s;
+  user-select: none;
+}
+
+#deck-bar.show,
+#deck-bar:hover,
+#deck-bar:focus-within {
+  opacity: 1;
+}
+
+#deck-bar > button {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#deck-bar > button:hover {
+  background: var(--invalid);
+}
+
+#deck-bar .count {
+  min-width: 62px;
+  padding: 0 8px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#deck-bar .segmented {
+  margin-left: 8px;
+  font-size: 13px;
+}
+
+#deck-progress {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 19;
+  height: 3px;
+  background: var(--muted);
+  opacity: 0.6;
+  transition: width 0.2s;
+}
+
+/* ---------- overview (key O) ---------- */
+body.overview {
+  overflow: auto;
+}
+
+body.overview #deck {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, calc(1920px * var(--deck-scale)));
+  justify-content: center;
+  gap: 22px;
+  padding: 28px 28px 90px;
+}
+
+body.overview .frame {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  visibility: visible;
+  cursor: pointer;
+  outline: 1px solid var(--border);
+}
+
+body.overview .frame.active {
+  outline: 3px solid var(--series-1);
+}
+
+body.overview .frame * {
+  pointer-events: none;
+}
+
+body.overview .frame::after {
+  content: attr(data-n);
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  padding: 2px 7px;
+  background: var(--page);
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+body.overview .frame.is-hidden {
+  opacity: 0.4;
+}
+
+body.overview #deck-progress {
+  display: none;
+}
+
+/* ---------- print = PDF: one slide per page, hidden slides left out ---------- */
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+  }
+
+  #deck-bar,
+  #deck-progress {
+    display: none !important;
+  }
+
+  #deck,
+  body.overview #deck {
+    position: static;
+    display: block;
+    padding: 0;
+  }
+
+  .frame,
+  body.overview .frame {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 1920px;
+    height: 1080px;
+    transform: none;
+    visibility: visible;
+    outline: none;
+    opacity: 1;
+    break-after: page;
+    break-inside: avoid;
+  }
+
+  .frame::after {
+    display: none !important;
+  }
+
+  .frame.is-hidden {
+    display: none !important;
+  }
+
+  .slide {
+    transform: none;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

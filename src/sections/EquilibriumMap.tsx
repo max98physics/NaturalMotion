@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Placeholder, Readout } from "../components/ui";
-import { useCanvas } from "../lib/canvas";
+import { pointerPos, useCanvas } from "../lib/canvas";
 import { isoline, strokeSegments, type Grid } from "../lib/contour";
 import { drawAxes, fmt, invX, invY, makeFrame, sx, sy, type Frame } from "../lib/plot";
 import { mix, usePalette, type Palette } from "../lib/theme";
@@ -109,9 +109,9 @@ export function EquilibriumMap({ pressures, setPressures }: { pressures: Pressur
   const setFromPointer = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const f = frameRef.current;
     if (!f) return;
-    const rect = e.currentTarget.getBoundingClientRect();
+    const [px, py] = pointerPos(e, cv.size);
     const clamp = (v: number) => Math.round(Math.max(0, Math.min(P_MAX, v)) * 20) / 20;
-    setPressures({ p1: clamp(invX(f, e.clientX - rect.left)), p2: clamp(invY(f, e.clientY - rect.top)) });
+    setPressures({ p1: clamp(invX(f, px)), p2: clamp(invY(f, py)) });
   };
 
   const regionText = {

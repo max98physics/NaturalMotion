@@ -83,8 +83,9 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 17px;
-  line-height: 1.6;
+  /* sizes are in rem; 26px reads well on the 1920 x 1080 slide canvas */
+  font-size: 26px;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -100,67 +101,61 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-.page {
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0 16px 64px;
-}
-
-.topbar {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 16px;
-}
-
+/* ---------- title slide ---------- */
 header.hero {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 32px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
   align-items: center;
-  padding: 32px 0 40px;
+  height: 100%;
 }
 
 header.hero h1 {
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-size: 128px;
   font-weight: 600;
-  line-height: 1.05;
-  margin: 0 0 16px;
+  line-height: 1.02;
+  margin: 0 0 28px;
   letter-spacing: -0.02em;
 }
 
 header.hero .tagline {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   color: var(--ink-2);
-  margin: 0 0 24px;
+  margin: 0 0 20px;
+  max-width: 22em;
 }
 
-nav.toc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  font-size: 0.9rem;
+header.hero .footnote {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 72px 0 0;
 }
 
-nav.toc a {
+header.hero .footnote a {
   color: var(--ink-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--axis);
 }
 
-nav.toc a:hover {
-  color: var(--ink);
-  border-color: var(--ink);
+header.hero canvas.plot {
+  width: 700px;
+  margin: 0 auto;
 }
 
+header.hero .caption {
+  text-align: center;
+}
+
+/* ---------- content slides: title, formula, then figure with a side panel ---------- */
 section {
-  padding: 48px 0 24px;
-  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 section h2 {
-  font-size: 1.6rem;
+  font-size: 2.1rem;
   font-weight: 600;
-  margin: 0 0 12px;
+  line-height: 1.15;
+  margin: 0;
 }
 
 section h2 .num {
@@ -169,8 +164,9 @@ section h2 .num {
   margin-right: 0.6em;
 }
 
-.prose {
-  max-width: 720px;
+/* notes on what to say; they are not part of a slide */
+.slide .placeholder {
+  display: none;
 }
 
 .prose p {
@@ -178,22 +174,45 @@ section h2 .num {
 }
 
 .equations {
-  overflow-x: auto;
-  padding: 8px 0;
-  margin: 8px 0 16px;
+  font-size: 0.92rem;
+  margin: 14px 0 0;
+}
+
+.equations .katex-display {
+  margin: 0.45em 0;
+  text-align: left;
+}
+
+.equations .katex-display > .katex {
+  text-align: left;
 }
 
 .figure {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 16px;
-  margin: 24px 0 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  column-gap: 56px;
+  align-content: start;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  flex: 1;
+  min-height: 0;
+}
+
+/* plots on the left over the full height, everything else stacks in the side panel */
+.figure > .figure-grid {
+  grid-column: 1;
+  grid-row: 1 / span 8;
+}
+
+.figure > :not(.figure-grid) {
+  grid-column: 2;
 }
 
 .figure-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 16px;
+  gap: 24px;
   align-items: start;
 }
 
@@ -215,18 +234,19 @@ canvas.plot {
 
 .controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  align-items: end;
-  margin-bottom: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.controls > button.action {
+  align-self: flex-start;
 }
 
 .slider {
   display: flex;
   flex-direction: column;
-  min-width: 160px;
-  flex: 1 1 160px;
-  max-width: 260px;
   font-size: 0.85rem;
   color: var(--ink-2);
 }
@@ -283,6 +303,7 @@ input[type="checkbox"] {
 .control-group {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 4px;
   font-size: 0.85rem;
   color: var(--ink-2);
@@ -315,9 +336,9 @@ button.action.primary:hover {
 
 .readouts {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 8px 16px;
-  margin-top: 12px;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+  margin-top: 16px;
   font-size: 0.85rem;
 }
 
@@ -361,13 +382,13 @@ button.action.primary:hover {
 }
 
 .legend .swatch {
-  width: 14px;
-  height: 10px;
+  width: 20px;
+  height: 14px;
   display: inline-block;
 }
 
 .legend .line {
-  width: 18px;
+  width: 26px;
   height: 0;
   border-top: 2px solid;
   display: inline-block;
@@ -396,11 +417,11 @@ button.action.primary:hover {
 
 .prepares {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-  font-size: 0.85rem;
-  margin-top: 8px;
+  font-size: 0.8rem;
+  margin-top: 12px;
 }
 
 .prepares .node {
@@ -409,30 +430,40 @@ button.action.primary:hover {
   font-variant-numeric: tabular-nums;
 }
 
-footer {
-  border-top: 1px solid var(--border);
-  padding: 24px 0;
-  color: var(--muted);
-  font-size: 0.85rem;
+/* ---------- single slides ---------- */
+
+/* the map is square: it takes the height, its legend sits beside it */
+#map .figure {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-footer a {
-  color: var(--ink-2);
+#map .figure-grid {
+  grid-template-columns: 900px minmax(0, 1fr);
+  gap: 56px;
 }
 
-@media (max-width: 820px) {
-  header.hero {
-    grid-template-columns: 1fr;
-    padding-top: 24px;
-  }
-  .figure-grid,
-  .figure-grid.even {
-    grid-template-columns: 1fr;
-  }
-  .slider {
-    max-width: none;
-  }
-  .equations .katex-display {
-    font-size: 0.82em;
-  }
+#map .control-group {
+  align-items: stretch;
+  max-width: 440px;
+}
+
+/* the double arm slides: two plots of equal width */
+#modes .figure-grid.even,
+#outlook .figure-grid.even {
+  max-width: 1000px;
+}
+
+/* ---------- TeneaX slides: drawings on the full canvas, own font ---------- */
+svg.teneax {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  display: block;
+  background: #050506;
+}
+
+svg.teneax text {
+  font-family: "Saira", system-ui, sans-serif;
+  font-weight: 300;
 }

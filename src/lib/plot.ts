@@ -45,7 +45,8 @@ export function ticks(min: number, max: number, count = 5): number[] {
 export function fmt(v: number, digits = 2) {
   if (!Number.isFinite(v)) return "–";
   const s = v.toFixed(digits);
-  return s.includes(".") ? s.replace(/\.?0+$/, "") : s;
+  const out = s.includes(".") ? s.replace(/\.?0+$/, "") : s;
+  return out === "-0" ? "0" : out;
 }
 
 export interface AxesOptions {

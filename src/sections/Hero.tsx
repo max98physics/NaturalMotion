@@ -48,15 +48,10 @@ export function Hero() {
             "How to read the page: every figure is a live simulation (RK4, dt = 1 ms), nothing is precomputed",
           ]}
         />
-        <nav className="toc">
-          <a href="#model">Model</a>
-          <a href="#standing">Stability</a>
-          <a href="#map">Equilibrium map</a>
-          <a href="#energy">Energy control</a>
-          <a href="#funnels">Funnels</a>
-          <a href="#modes">Normal modes</a>
-          <a href="#outlook">Outlook</a>
-        </nav>
+        <p className="footnote">
+          Every figure is computed in the browser with RK4, dt = 1 ms. Source code on{" "}
+          <a href="https://github.com/max98physics/NaturalMotion">GitHub</a>.
+        </p>
       </div>
       <div ref={wrap}>
         <canvas ref={ref} className="plot" role="img" aria-label="Animated arm swinging under energy control" />
