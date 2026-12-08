@@ -9,8 +9,9 @@ import { Model } from "./sections/Model";
 import { Modes } from "./sections/Modes";
 import { Outlook } from "./sections/Outlook";
 import { Standing } from "./sections/Standing";
-import { Background, MasterThesis } from "./slides/Background";
+import { Background } from "./slides/Background";
 import { LighthouseStudio, TeneaxDefs, TeneaxFuture, TeneaxGoal, TeneaxProgress } from "./slides/Teneax";
+import { ThesisEddington, ThesisInference, ThesisQuestion, ThesisSimulation, ThesisThreshold } from "./slides/Thesis";
 
 // the three parts of the talk; they form the header on every slide
 const BACKGROUND = "My background";
@@ -32,8 +33,20 @@ export function App() {
         <Slide title="My background" section={BACKGROUND}>
           <Background />
         </Slide>
-        <Slide title="Master thesis" section={BACKGROUND}>
-          <MasterThesis />
+        <Slide title="Thesis: the question" section={BACKGROUND}>
+          <ThesisQuestion />
+        </Slide>
+        <Slide title="Thesis: Eddington bias" section={BACKGROUND}>
+          <ThesisEddington />
+        </Slide>
+        <Slide title="Thesis: simulation" section={BACKGROUND}>
+          <ThesisSimulation />
+        </Slide>
+        <Slide title="Thesis: thresholds" section={BACKGROUND}>
+          <ThesisThreshold />
+        </Slide>
+        <Slide title="Thesis: inference" section={BACKGROUND}>
+          <ThesisInference />
         </Slide>
 
         <Slide title="TeneaX: the goal" section={TENEAX} bare>

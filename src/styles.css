@@ -460,6 +460,72 @@ button.action.primary:hover {
   max-width: 1000px;
 }
 
+/* ---------- master thesis slides: text beside figures ---------- */
+.thesis .kicker {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0 0 2px;
+}
+
+.thesis .cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+  margin-top: 36px;
+}
+
+.thesis .cols.wide-fig {
+  grid-template-columns: 0.62fr 1fr;
+}
+
+.thesis .cols.three {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+.thesis ul,
+.thesis ol {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 1.12rem;
+}
+
+.thesis li {
+  margin-bottom: 0.75em;
+}
+
+.thesis .equations {
+  font-size: 1rem;
+  margin-top: 6px;
+}
+
+.thesis .fig {
+  margin: 0;
+}
+
+/* the plots have a white background of their own */
+.thesis .fig img {
+  display: block;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+
+.thesis .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.thesis .takeaway {
+  margin: 36px 0 0;
+  padding-left: 20px;
+  border-left: 4px solid var(--ink);
+  font-size: 1.15rem;
+  max-width: 34em;
+}
+
 /* ---------- TeneaX slides: drawings on the full canvas, own font ---------- */
 svg.teneax {
   position: absolute;
