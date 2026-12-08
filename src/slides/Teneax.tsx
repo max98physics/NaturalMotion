@@ -5,7 +5,6 @@ import squareRing from "./assets/square-ring.jpg";
 import logo from "./assets/tenea-logo.png";
 import testRig from "./assets/test-rig.jpg";
 import twoSpots from "./assets/two-spots.jpg";
-import wall from "./assets/wall.jpg";
 
 /*
  * The four slides on TeneaX and Lighthouse Studio. Each one is a drawing on a
@@ -186,24 +185,21 @@ export function LighthouseStudio() {
 /** Current progress */
 export function TeneaxProgress() {
   return (
-    <svg className="teneax" viewBox="0 0 1920 1080" role="img" aria-label="Photos of a prototype lens, the test rig and the light patterns on a wall">
-      <defs><clipPath id="ph"><rect width="312" height="520" rx="4"/></clipPath></defs>
+    <svg className="teneax" viewBox="0 0 1920 1080" role="img" aria-label="Photos of a prototype lens, the test rig and two light patterns on a wall">
+      <defs><clipPath id="ph"><rect width="360" height="600" rx="4"/></clipPath></defs>
       <text x="128" y="214" fontSize="96" fill="#f5f5f6" style={{ fontWeight: 200 }}>Current progress</text>
       <text x="128" y="264" fontSize="32" fill="#f5f5f6">Prototype lenses, and the light they throw on a wall.</text>
 
-      <g transform="translate(128,349)"><image href={lens} width="312" height="520" preserveAspectRatio="xMidYMid slice" clipPath="url(#ph)"/><rect width="312" height="520" rx="4" fill="none" stroke="#2c2c32"/></g>
-      <g transform="translate(466,349)"><image href={testRig} width="312" height="520" preserveAspectRatio="xMidYMid slice" clipPath="url(#ph)"/><rect width="312" height="520" rx="4" fill="none" stroke="#2c2c32"/></g>
-      <g transform="translate(804,349)"><image href={wall} width="312" height="520" preserveAspectRatio="xMidYMid slice" clipPath="url(#ph)"/><rect width="312" height="520" rx="4" fill="none" stroke="#2c2c32"/></g>
-      <g transform="translate(1142,349)"><image href={twoSpots} width="312" height="520" preserveAspectRatio="xMidYMid slice" clipPath="url(#ph)"/><rect width="312" height="520" rx="4" fill="none" stroke="#2c2c32"/></g>
-      <g transform="translate(1480,349)"><image href={squareRing} width="312" height="520" preserveAspectRatio="xMidYMid slice" clipPath="url(#ph)"/><rect width="312" height="520" rx="4" fill="none" stroke="#2c2c32"/></g>
+      <g transform="translate(128,320)"><image href={lens} width="360" height="600" preserveAspectRatio="xMidYMid slice" clipPath="url(#ph)"/><rect width="360" height="600" rx="4" fill="none" stroke="#2c2c32"/></g>
+      <g transform="translate(563,320)"><image href={testRig} width="360" height="600" preserveAspectRatio="xMidYMid slice" clipPath="url(#ph)"/><rect width="360" height="600" rx="4" fill="none" stroke="#2c2c32"/></g>
+      <g transform="translate(997,320)"><image href={twoSpots} width="360" height="600" preserveAspectRatio="xMidYMid slice" clipPath="url(#ph)"/><rect width="360" height="600" rx="4" fill="none" stroke="#2c2c32"/></g>
+      <g transform="translate(1432,320)"><image href={squareRing} width="360" height="600" preserveAspectRatio="xMidYMid slice" clipPath="url(#ph)"/><rect width="360" height="600" rx="4" fill="none" stroke="#2c2c32"/></g>
 
       <g fontSize="32" fill="#f5f5f6">
-        <text x="128" y="913">Lens</text><text x="466" y="913">Test rig</text><text x="804" y="913">Light on the wall</text>
-        <text x="1142" y="913">Two spots</text><text x="1480" y="913">A square ring</text>
+        <text x="128" y="964">Lens</text><text x="563" y="964">Test rig</text><text x="997" y="964">Two spots</text><text x="1432" y="964">A square ring</text>
       </g>
       <g fontSize="24" fill="#a6a6ae">
-        <text x="128" y="944">a prototype</text><text x="466" y="944">the lens in its holder</text><text x="804" y="944">from the test rig</text>
-        <text x="1142" y="944">from a flashlight</text><text x="1480" y="944">from a flashlight</text>
+        <text x="128" y="995">a prototype</text><text x="563" y="995">the lens in its holder</text><text x="997" y="995">from a flashlight</text><text x="1432" y="995">from a flashlight</text>
       </g>
     </svg>
   );
