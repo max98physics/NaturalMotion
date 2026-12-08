@@ -28,6 +28,7 @@ const isField = (t: EventTarget | null) => t instanceof HTMLElement && (/^(INPUT
 /**
  * Shows its <Slide> children one at a time on a fixed 1920 x 1080 canvas that is scaled to the window.
  * The header on every slide lists the parts of the talk; a click jumps to the first slide of a part.
+ * The footer of every slide shows today's date.
  *
  * Keys: right / space / page down = next, left / page up = back, Home / End,
  * F = full screen, O or Esc = overview, P = print (save as PDF, one slide per page).
@@ -47,6 +48,8 @@ export function Deck({ children }: { children: ReactNode }) {
   const [cur, setCur] = useState(fromHash);
   const [overview, setOverview] = useState(false);
   const [ui, setUi] = useState(false);
+  // today's date, read once when the page is opened
+  const [today] = useState(() => new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }));
   // hidden slides are loaded when they are first opened
   const visited = useRef(new Set<number>());
   visited.current.add(cur);
@@ -179,6 +182,7 @@ export function Deck({ children }: { children: ReactNode }) {
                 <SlideActive.Provider value={active && !overview}>
                   {loaded ? content : <p className="slide-title-only">{title}</p>}
                 </SlideActive.Provider>
+                <p className="deck-date">{today}</p>
               </div>
             </div>
           );

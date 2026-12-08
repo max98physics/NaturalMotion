@@ -83,6 +83,19 @@ body {
   border-bottom-color: var(--ink);
 }
 
+/* ---------- footer: today's date ---------- */
+.deck-date {
+  position: absolute;
+  z-index: 2;
+  left: 88px;
+  bottom: 12px;
+  margin: 0;
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
 .slide-title-only {
   font-size: 2.2rem;
   font-weight: 600;
