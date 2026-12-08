@@ -2,23 +2,32 @@ import "@fontsource/saira/200.css";
 import "@fontsource/saira/300.css";
 import lens from "./assets/lens.jpg";
 import squareRing from "./assets/square-ring.jpg";
+import logoLight from "./assets/tenea-logo-light.png";
 import logo from "./assets/tenea-logo.png";
 import testRig from "./assets/test-rig.jpg";
 import twoSpots from "./assets/two-spots.jpg";
 
 /*
  * The four slides on TeneaX and Lighthouse Studio. Each one is a drawing on a
- * fixed 1920 x 1080 canvas with its own dark palette; coordinates are slide pixels.
+ * fixed 1920 x 1080 canvas; coordinates are slide pixels.
+ *
+ * The colors written here are the ones of the black theme. styles.css maps them
+ * to the --tx-* tokens, so the white theme gets its own values. Shapes that show
+ * light on a screen (target, pattern tiles) carry the class "keep" and stay as written.
+ * Shared shapes that are drawn through <use> need the class "tx" to be mapped.
  */
 
 /** Shapes shared by the slides below (logo, arrow head, LED, color discs). Render once per page. */
 export function TeneaxDefs() {
   return (
-    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden>
+    <svg className="teneax-defs" width="0" height="0" style={{ position: "absolute" }} aria-hidden>
       <defs>
-        <symbol id="tenea" viewBox="0 0 1097 496"><image href={logo} width="1097" height="496"/></symbol>
+        <symbol id="tenea" viewBox="0 0 1097 496">
+          <image className="logo-dark" href={logo} width="1097" height="496"/>
+          <image className="logo-light" href={logoLight} width="1097" height="496"/>
+        </symbol>
         <marker id="ah" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="6" refY="6" orient="auto">
-          <path d="M0,0 L12,6 L0,12 Z" fill="#8a8a92"/>
+          <path className="tx" d="M0,0 L12,6 L0,12 Z" fill="#8a8a92"/>
         </marker>
         <radialGradient id="spot">
           <stop offset="0" stopColor="#fff"/><stop offset=".62" stopColor="#fff" stopOpacity=".96"/><stop offset="1" stopColor="#fff" stopOpacity="0"/>
@@ -29,8 +38,8 @@ export function TeneaxDefs() {
         </linearGradient>
         {/* LED with lens, drawn around the point (0,0) = centre of the LED */}
         <g id="led">
-          <rect x="-12" y="-12" width="6" height="24" rx="1" fill="#f5f5f6"/>
-          <path d="M-6,-10 A10,10 0 0 1 -6,10 Z" fill="#f5f5f6" fillOpacity=".15" stroke="#f5f5f6" strokeWidth="1.5"/>
+          <rect className="tx" x="-12" y="-12" width="6" height="24" rx="1" fill="#f5f5f6"/>
+          <path className="tx" d="M-6,-10 A10,10 0 0 1 -6,10 Z" fill="#f5f5f6" fillOpacity=".15" stroke="#f5f5f6" strokeWidth="1.5"/>
         </g>
         <path id="lensS" d="M18,-18 L18,18 C34,6 34,-6 18,-18 Z"/>
         {/* three overlapping colour discs, around (0,0) */}
@@ -59,11 +68,11 @@ export function TeneaxGoal() {
       <text x="128" y="354" fontSize="44" fill="#f5f5f6">engine solves for the lens.</text>
 
       {/* target */}
-      <path d="M1694,511 L1758,479 L1758,791 L1694,823 Z" fill="#121216" stroke="#8a8a92" strokeWidth="2"/>
+      <path className="keep" d="M1694,511 L1758,479 L1758,791 L1694,823 Z" fill="#121216" stroke="#8a8a92" strokeWidth="2"/>
       <ellipse cx="1728" cy="569" rx="36" ry="57" fill="url(#spot)"/>
       <ellipse cx="1728" cy="740" rx="36" ry="57" fill="url(#spot)"/>
       {/* rays */}
-      <g fill="none" stroke="#33aaff" strokeWidth="2">
+      <g className="accent" fill="none" stroke="#33aaff" strokeWidth="2">
         <polyline points="184,651 918,519 990,519 1712,548"/>
         <polyline points="184,651 918,557 1009,557 1712,560"/>
         <polyline points="184,651 918,595 1004,595 1712,572"/>
@@ -74,7 +83,7 @@ export function TeneaxGoal() {
         <polyline points="184,651 918,783 990,783 1712,754"/>
       </g>
       {/* lens */}
-      <path d="M918,491 L918,811 C973,811 1010,776 1010,731 C1010,689 968,683 968,651 C968,619 1010,613 1010,571 C1010,526 973,491 918,491 Z"
+      <path className="accent" d="M918,491 L918,811 C973,811 1010,776 1010,731 C1010,689 968,683 968,651 C968,619 1010,613 1010,571 C1010,526 973,491 918,491 Z"
             fill="#33aaff" fillOpacity=".16" stroke="#33aaff" strokeWidth="3"/>
       {/* LED */}
       <rect x="132" y="611" width="18" height="80" rx="3" fill="#f5f5f6"/>
@@ -222,16 +231,16 @@ export function TeneaxFuture() {
         <tspan x="128" y="572">is the number of LEDs. Together,</tspan>
         <tspan x="128" y="610">n LEDs form the pattern.</tspan>
       </text>
-      <g fill="#0e0e10" stroke="#3a3a40" strokeWidth="2">
+      <g className="keep" fill="#0e0e10" stroke="#3a3a40" strokeWidth="2">
         <rect x="641" y="371" width="178" height="180" rx="6"/>
         <rect x="920" y="406" width="110" height="110" rx="6"/>
         <rect x="1044" y="406" width="110" height="110" rx="6"/>
         <rect x="1168" y="406" width="110" height="110" rx="6"/>
       </g>
-      <path d="M680,406 H715 V481 H745 V406 H780 V516 H680 Z" fill="#f5f5f6"/>
-      <rect x="944" y="427" width="22" height="46" fill="#f5f5f6"/>
-      <rect x="1068" y="473" width="62" height="22" fill="#f5f5f6"/>
-      <rect x="1232" y="427" width="22" height="46" fill="#f5f5f6"/>
+      <path className="keep" d="M680,406 H715 V481 H745 V406 H780 V516 H680 Z" fill="#f5f5f6"/>
+      <rect className="keep" x="944" y="427" width="22" height="46" fill="#f5f5f6"/>
+      <rect className="keep" x="1068" y="473" width="62" height="22" fill="#f5f5f6"/>
+      <rect className="keep" x="1232" y="427" width="22" height="46" fill="#f5f5f6"/>
       <g fill="none" stroke="#8a8a92" strokeWidth="3" markerEnd="url(#ah)">
         <path d="M836,461 H900"/><path d="M1294,461 H1346"/>
       </g>
@@ -246,8 +255,8 @@ export function TeneaxFuture() {
           <use href="#lensS" x="1378" y="401"/><use href="#lensS" x="1378" y="461"/><use href="#lensS" x="1378" y="521"/>
         </g>
       </g>
-      <rect x="1613" y="371" width="178" height="180" rx="6" fill="#0e0e10" stroke="#3a3a40" strokeWidth="2"/>
-      <path d="M1652,406 H1687 V481 H1717 V406 H1752 V516 H1652 Z" fill="#f5f5f6"/>
+      <rect className="keep" x="1613" y="371" width="178" height="180" rx="6" fill="#0e0e10" stroke="#3a3a40" strokeWidth="2"/>
+      <path className="keep" d="M1652,406 H1687 V481 H1717 V406 H1752 V516 H1652 Z" fill="#f5f5f6"/>
       <g fontSize="24" fill="#a6a6ae">
         <text x="640" y="602">target, not convex</text><text x="920" y="602">n convex sub-images</text>
         <text x="1366" y="602">n LEDs with lenses</text><text x="1612" y="602">the pattern</text>
@@ -262,7 +271,7 @@ export function TeneaxFuture() {
         <tspan x="128" y="893">their colors mix where they intersect.</tspan>
         <tspan x="128" y="930">That gives a wide range of colors.</tspan>
       </text>
-      <g fill="#0e0e10" stroke="#3a3a40" strokeWidth="2">
+      <g className="keep" fill="#0e0e10" stroke="#3a3a40" strokeWidth="2">
         <rect x="641" y="710" width="178" height="180" rx="6"/>
         <rect x="920" y="745" width="110" height="110" rx="6"/>
         <rect x="1044" y="745" width="110" height="110" rx="6"/>

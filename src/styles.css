@@ -20,6 +20,19 @@
   --map-none: #c4c4c4;
   --placeholder-bg: #fff8e6;
   --placeholder-border: #eda100;
+  /* drawings of the TeneaX slides */
+  --tx-fg: #0a0a0a;
+  --tx-muted: #5c5c66;
+  --tx-line: #7a7a84;
+  --tx-blue: #1479d1;
+  --tx-yellow: #b38600;
+  --tx-yellow-fill: #fff6cc;
+  --tx-violet: #7a2fd0;
+  --tx-violet-fill: #f0e4ff;
+  --tx-panel: #f3f3f5;
+  --tx-panel-border: #c9c9d1;
+  --tx-logo-dark: 0;
+  --tx-logo-light: 1;
   --font: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -46,6 +59,18 @@
     --map-none: #161616;
     --placeholder-bg: #2a2310;
     --placeholder-border: #c98500;
+    --tx-fg: #f5f5f6;
+    --tx-muted: #a6a6ae;
+    --tx-line: #8a8a92;
+    --tx-blue: #33aaff;
+    --tx-yellow: #ffea29;
+    --tx-yellow-fill: #1e1c0a;
+    --tx-violet: #ad5cff;
+    --tx-violet-fill: #190f24;
+    --tx-panel: #0e0e10;
+    --tx-panel-border: #3a3a40;
+    --tx-logo-dark: 1;
+    --tx-logo-light: 0;
   }
 }
 
@@ -71,6 +96,18 @@
   --map-none: #161616;
   --placeholder-bg: #2a2310;
   --placeholder-border: #c98500;
+  --tx-fg: #f5f5f6;
+  --tx-muted: #a6a6ae;
+  --tx-line: #8a8a92;
+  --tx-blue: #33aaff;
+  --tx-yellow: #ffea29;
+  --tx-yellow-fill: #1e1c0a;
+  --tx-violet: #ad5cff;
+  --tx-violet-fill: #190f24;
+  --tx-panel: #0e0e10;
+  --tx-panel-border: #3a3a40;
+  --tx-logo-dark: 1;
+  --tx-logo-light: 0;
 }
 
 * {
@@ -504,6 +541,11 @@ button.action.primary:hover {
   margin: 0;
 }
 
+.thesis ul + .fig {
+  margin-top: 28px;
+  max-width: 660px;
+}
+
 /* the plots have a white background of their own */
 .thesis .fig img {
   display: block;
@@ -533,10 +575,37 @@ svg.teneax {
   width: 1920px;
   height: 1080px;
   display: block;
-  background: #050506;
+  background: var(--page);
 }
 
 svg.teneax text {
   font-family: "Saira", system-ui, sans-serif;
   font-weight: 300;
 }
+
+/*
+ * Teneax.tsx carries the colors of the black theme as attributes. These rules
+ * replace them by tokens, so both themes work. Elements with class "keep" show
+ * light on a dark screen and are left alone.
+ */
+svg.teneax [fill="#f5f5f6"]:not(.keep) { fill: var(--tx-fg); }
+svg.teneax [stroke="#f5f5f6"]:not(.keep) { stroke: var(--tx-fg); }
+svg.teneax [fill="#a6a6ae"] { fill: var(--tx-muted); }
+svg.teneax [fill="#8a8a92"] { fill: var(--tx-line); }
+svg.teneax [stroke="#8a8a92"]:not(.keep) { stroke: var(--tx-line); }
+svg.teneax [stroke="#ffea29"] { stroke: var(--tx-yellow); }
+svg.teneax [fill="#1e1c0a"] { fill: var(--tx-yellow-fill); }
+svg.teneax [stroke="#ad5cff"] { stroke: var(--tx-violet); }
+svg.teneax [fill="#190f24"] { fill: var(--tx-violet-fill); }
+svg.teneax [fill="#0e0e10"]:not(.keep) { fill: var(--tx-panel); }
+svg.teneax [stroke="#2c2c32"] { stroke: var(--tx-panel-border); }
+svg.teneax .accent { stroke: var(--tx-blue); }
+/* shapes drawn through <use>: only their own class is visible to the selector */
+.tx[fill="#f5f5f6"] { fill: var(--tx-fg); }
+.tx[stroke="#f5f5f6"] { stroke: var(--tx-fg); }
+.tx[fill="#8a8a92"] { fill: var(--tx-line); }
+svg.teneax path.accent { fill: var(--tx-blue); }
+
+/* the logo has one file per theme */
+.logo-dark { opacity: var(--tx-logo-dark); }
+.logo-light { opacity: var(--tx-logo-light); }

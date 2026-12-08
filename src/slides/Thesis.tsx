@@ -3,6 +3,7 @@ import catalogue from "./assets/thesis/catalogue.webp";
 import eddington1 from "./assets/thesis/eddington-1.webp";
 import eddington2 from "./assets/thesis/eddington-2.webp";
 import eddington3 from "./assets/thesis/eddington-3.webp";
+import labbe from "./assets/thesis/labbe.png";
 import posteriorSigma from "./assets/thesis/posterior-sigma.webp";
 import posterior from "./assets/thesis/posterior.webp";
 import thresholds from "./assets/thesis/thresholds.webp";
@@ -29,19 +30,24 @@ export function ThesisQuestion() {
       <p className="kicker">Master thesis</p>
       <h2>Universe breaker galaxies</h2>
       <div className="cols">
-        <ul>
-          <li>
-            JWST data show galaxy candidates at redshift 6.5 to 9 with stellar masses above 10<sup>10</sup> M<sub>⊙</sub> (Labbé et al.
-            2023).
-          </li>
-          <li>So early, galaxies this massive are not expected. They were called “universe breakers”.</li>
-          <li>
-            The question: how much of this is the <strong>Eddington bias</strong>, an effect of measurement scatter on a steeply falling
-            distribution?
-          </li>
-        </ul>
-        <Fig src={tools} alt="Three tools: simulation, numerical solution, Bayesian inference">
-          Three tools: a simulation of the survey, a numerical prediction of the counts, and Bayesian inference on the parameters.
+        <div>
+          <ul>
+            <li>
+              JWST data show galaxy candidates at redshift 6.5 to 9, several with stellar masses above 10<sup>10</sup> M<sub>⊙</sub>{" "}
+              (Labbé et al. 2023).
+            </li>
+            <li>So early, galaxies this massive are not expected. They were called “universe breakers”.</li>
+            <li>
+              The question: how much of this is the <strong>Eddington bias</strong>, an effect of measurement scatter on a steeply
+              falling distribution?
+            </li>
+          </ul>
+          <Fig src={tools} alt="Three tools: simulation, numerical solution, Bayesian inference">
+            Three tools: a simulation of the survey, a numerical prediction of the counts, and Bayesian inference on the parameters.
+          </Fig>
+        </div>
+        <Fig src={labbe} alt="Stellar mass over redshift; the candidates lie near and above ten to the ten solar masses at redshift 7 to 9">
+          The candidates (red) against other galaxies (grey). Dashed: 10<sup>10</sup> M<sub>⊙</sub>. Figure from Labbé et al. 2023.
         </Fig>
       </div>
     </section>

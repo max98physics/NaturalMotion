@@ -160,7 +160,7 @@ export function Deck({ children }: { children: ReactNode }) {
             >
               <div className={`slide${bare ? " bare" : ""}`}>
                 {sections.length > 0 && (
-                  <nav className={`deck-nav${bare ? " on-dark" : ""}`} aria-label="Parts of the talk">
+                  <nav className="deck-nav" aria-label="Parts of the talk">
                     {sections.map((name) => (
                       <button
                         key={name}
