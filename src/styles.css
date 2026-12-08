@@ -491,6 +491,78 @@ button.action.primary:hover {
   max-width: 1000px;
 }
 
+/* ---------- opening slide: name on the left, phase portrait on the right ---------- */
+.title-slide {
+  justify-content: center;
+}
+
+.title-slide .portrait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1160px;
+  height: 1080px;
+}
+
+.title-slide .portrait path {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  opacity: 0.45;
+}
+
+.title-slide .portrait .separatrix path {
+  opacity: 0.9;
+}
+
+.title-slide .portrait path.marked {
+  stroke: var(--ink);
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.title-slide .portrait .state {
+  fill: var(--ink);
+}
+
+.title-slide .who {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.title-slide .occasion {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0 0 28px;
+}
+
+.title-slide h1 {
+  font-size: 132px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.title-slide h1::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 4px;
+  margin: 44px 0 36px;
+  background: var(--ink);
+}
+
+.title-slide .role {
+  font-size: 1.7rem;
+  margin: 0 0 6px;
+}
+
+.title-slide .detail {
+  font-size: 1.15rem;
+  color: var(--ink-2);
+  margin: 0;
+}
+
 /* ---------- text slides (background, master thesis): text beside figures ---------- */
 .text-slide .kicker {
   color: var(--muted);
@@ -524,25 +596,6 @@ button.action.primary:hover {
 
 .text-slide li {
   margin-bottom: 0.75em;
-}
-
-/* the opening slide: a few large lines */
-.text-slide.intro ul {
-  margin-top: 44px;
-  padding-left: 0;
-  list-style: none;
-  font-size: 1.55rem;
-}
-
-.text-slide.intro li {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 32px;
-  margin-bottom: 0.9em;
-}
-
-.text-slide.intro li > span:first-child {
-  color: var(--muted);
 }
 
 .text-slide .equations {
