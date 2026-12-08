@@ -491,76 +491,25 @@ button.action.primary:hover {
   max-width: 1000px;
 }
 
-/* ---------- opening slide: name on the left, phase portrait on the right ---------- */
-.title-slide {
-  justify-content: center;
-}
-
-.title-slide .portrait {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 1160px;
-  height: 1080px;
-}
-
-.title-slide .portrait path {
-  stroke: var(--muted);
-  stroke-width: 1.5;
-  opacity: 0.45;
-}
-
-.title-slide .portrait .separatrix path {
-  opacity: 0.9;
-}
-
-.title-slide .portrait path.marked {
-  stroke: var(--ink);
-  stroke-width: 3;
-  opacity: 1;
-}
-
-.title-slide .portrait .state {
-  fill: var(--ink);
-}
-
-.title-slide .who {
-  position: relative;
-  margin-bottom: 40px;
-}
-
-.title-slide .occasion {
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin: 0 0 28px;
-}
-
+/* ---------- opening slide: the name over a band of colored wave lines ---------- */
 .title-slide h1 {
-  font-size: 132px;
+  font-size: 148px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.025em;
-  margin: 0;
+  margin: 200px 0 0;
 }
 
-.title-slide h1::after {
-  content: "";
-  display: block;
-  width: 96px;
-  height: 4px;
-  margin: 44px 0 36px;
-  background: var(--ink);
+.title-slide .waves {
+  position: absolute;
+  left: 0;
+  bottom: 70px;
+  width: 1920px;
+  height: 560px;
 }
 
-.title-slide .role {
-  font-size: 1.7rem;
-  margin: 0 0 6px;
-}
-
-.title-slide .detail {
-  font-size: 1.15rem;
-  color: var(--ink-2);
-  margin: 0;
+.title-slide .waves .glow {
+  opacity: 0.6;
 }
 
 /* ---------- text slides (background, master thesis): text beside figures ---------- */
