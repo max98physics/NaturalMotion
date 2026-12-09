@@ -80,7 +80,7 @@ export function Model({ pressures, setPressures }: { pressures: Pressures; setPr
           ]}
         />
         <TeX block>
-          {String.raw`m l^2\,\ddot\theta = m g l \sin\theta - K\,(\theta - \theta_0) - b\,\dot\theta,\qquad K = \kappa\,(p_1 + p_2),\qquad \theta_0 = C\,\frac{p_1 - p_2}{p_1 + p_2}`}
+          {String.raw`m l^2\,\ddot\theta = m g l \sin\theta - K\,\theta + c\,u - b\,\dot\theta,\qquad K = \kappa\,(p_1 + p_2),\qquad u = p_1 - p_2`}
         </TeX>
       </div>
 
@@ -93,7 +93,7 @@ export function Model({ pressures, setPressures }: { pressures: Pressures; setPr
             <canvas ref={torque.ref} className="plot" role="img" aria-label="Gravity torque and muscle restoring torque versus angle" />
             <div className="legend">
               <LegendKey kind="line" color={pal.s1} label="gravity m g l sin θ" />
-              <LegendKey kind="line" color={pal.s2} label="muscle spring K (θ − θ₀)" />
+              <LegendKey kind="line" color={pal.s2} label="muscles K θ − c u" />
               <LegendKey color={pal.invalid} label="outside valid range" />
               <span className="key">● stable</span>
               <span className="key">○ unstable</span>

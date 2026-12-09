@@ -83,7 +83,7 @@ export function EnergyPumping() {
       const peak = run.dp.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
       const lim = Math.min(dpMax(), Math.max(0.25, Math.ceil(peak * 1.2 * 4) / 4));
       const f = makeFrame(dpPlot.size.w, dpPlot.size.h, [0, T], [-lim, lim], { left: 52, right: 12, top: 6, bottom: 30 });
-      drawAxes(dctx, f, pal, { yLabel: "Δp [bar]", yTicks: [-lim, 0, lim] });
+      drawAxes(dctx, f, pal, { yLabel: "u [bar]", yTicks: [-lim, 0, lim] });
       dctx.save();
       clipToFrame(dctx, f);
       dctx.strokeStyle = pal.s2;
@@ -142,7 +142,8 @@ export function EnergyPumping() {
             "Above the energy of the valid-range edge the arm hits its limits",
           ]}
         />
-        <TeX block>{String.raw`\Delta p \,\propto\, \gamma\,(\bar E - E)\,\dot\theta \qquad\Longrightarrow\qquad E \;\to\; \bar E - b/\gamma`}</TeX>
+        <TeX block>{String.raw`E = \tfrac12 m l^2\dot\theta^2 + \tfrac12 K\theta^2 + m g l\,(\cos\theta - 1),\qquad \dot E = (c\,u - b\,\dot\theta)\,\dot\theta`}</TeX>
+        <TeX block>{String.raw`c\,u = \gamma\,(\bar E - E)\,\dot\theta \quad\Longrightarrow\quad E \;\to\; \bar E - b/\gamma`}</TeX>
       </div>
       <div className="figure" ref={wrap}>
         <div className="controls">
@@ -161,7 +162,7 @@ export function EnergyPumping() {
               <LegendKey kind="line" color={pal.s1} label="energy E" />
               <LegendKey kind="dash" color={pal.ink2} label="target Ē and prediction E*" />
               <LegendKey kind="dash" color={pal.critical} label="edge of the valid range" />
-              <LegendKey kind="line" color={pal.s2} label="Δp" />
+              <LegendKey kind="line" color={pal.s2} label="input u = p₁ − p₂" />
             </div>
           </div>
           <div>
