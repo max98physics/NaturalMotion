@@ -10,6 +10,7 @@ import { Modes } from "./sections/Modes";
 import { Outlook } from "./sections/Outlook";
 import { Standing } from "./sections/Standing";
 import { Background, Path } from "./slides/Background";
+import { OpenQuestions, ThreeSkills } from "./slides/Concept";
 import { LighthouseStudio, TeneaxDefs, TeneaxFuture, TeneaxGoal, TeneaxProgress } from "./slides/Teneax";
 import { ThesisEddington, ThesisInference, ThesisQuestion, ThesisSimulation, ThesisThreshold } from "./slides/Thesis";
 
@@ -31,7 +32,7 @@ const PDF = {
  * it can still be opened from the overview (key O).
  */
 export function App() {
-  // shared by the model, stability and map slides
+  // shared by the arm, hold and map slides
   const [pressures, setPressures] = useState<Pressures>({ p1: 3, p2: 2 });
   return (
     <>
@@ -75,23 +76,29 @@ export function App() {
         <Slide title="Natural Motion" section={MOTION}>
           <Hero />
         </Slide>
-        <Slide title="Model" section={MOTION}>
+        <Slide title="What do we need to be able to do?" section={MOTION}>
+          <ThreeSkills />
+        </Slide>
+        <Slide title="The arm" section={MOTION}>
           <Model pressures={pressures} setPressures={setPressures} />
         </Slide>
-        <Slide title="Stability" section={MOTION}>
+        <Slide title="1 Hold" section={MOTION}>
           <Standing pressures={pressures} setPressures={setPressures} />
         </Slide>
-        <Slide title="Equilibrium map" section={MOTION}>
-          <EquilibriumMap pressures={pressures} setPressures={setPressures} />
-        </Slide>
-        <Slide title="Energy control" section={MOTION}>
+        <Slide title="2 Swing" section={MOTION}>
           <EnergyPumping />
         </Slide>
-        <Slide title="Funnels" section={MOTION}>
+        <Slide title="3 Switch" section={MOTION}>
           <Funnels />
         </Slide>
+        <Slide title="Open questions" section={MOTION}>
+          <OpenQuestions />
+        </Slide>
 
-        {/* the double arm: not part of the talk */}
+        {/* not part of the talk: the pressure map and the double arm */}
+        <Slide title="Equilibrium map" section={MOTION} hidden>
+          <EquilibriumMap pressures={pressures} setPressures={setPressures} />
+        </Slide>
         <Slide title="Nonlinear normal modes" section={MOTION} hidden>
           <Modes />
         </Slide>

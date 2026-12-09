@@ -1,18 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { drawArm } from "../components/drawArm";
-import { PressureSliders } from "../components/PressureSliders";
-import { LegendKey, Placeholder, Readout, Slider, TeX } from "../components/ui";
+import { LegendKey, Placeholder, Segmented, TeX } from "../components/ui";
 import { pointerPos, useAnimationLoop, useCanvas, useVisible } from "../lib/canvas";
 import { isoline, sampleGrid, strokeSegments } from "../lib/contour";
-import { clipToFrame, drawAxes, drawInvalidBands, fmt, invX, invY, makeFrame, marker, sx, sy, type Frame } from "../lib/plot";
+import { clipToFrame, drawAxes, drawInvalidBands, invX, invY, makeFrame, marker, sx, sy, type Frame } from "../lib/plot";
 import { usePalette } from "../lib/theme";
 import {
   armRhs,
   DEFAULT_ARM as P,
   energy,
   equilibria,
-  linearization,
-  standingEquilibrium,
   thetaMax,
   type Pressures,
 } from "../physics/arm";
@@ -23,20 +20,26 @@ const OM: [number, number] = [-3, 3];
 const DT = 1e-3;
 const T_RUN = 25; // s simulated per launch
 
+/** The three cases shown in the talk: pressures in bar. */
+const EXAMPLES = [
+  { id: "stiff", label: "stiff · 3 + 3 bar", p: { p1: 3, p2: 3 } },
+  { id: "lean", label: "leaning · 3 + 2 bar", p: { p1: 3, p2: 2 } },
+  { id: "soft", label: "too soft · 1.3 + 1.3 bar", p: { p1: 1.3, p2: 1.3 } },
+];
+
 export function Standing({ pressures, setPressures }: { pressures: Pressures; setPressures: (p: Pressures) => void }) {
   const pal = usePalette();
   const phase = useCanvas(1.5);
   const arm = useCanvas(0.8);
   const { ref: wrap, visible } = useVisible<HTMLDivElement>();
-  const [b, setB] = useState(P.b);
+  const b = P.b;
+  const example = EXAMPLES.find((e) => e.p.p1 === pressures.p1 && e.p.p2 === pressures.p2)?.id ?? "";
   const [running, setRunning] = useState(false);
   const [status, setStatus] = useState<{ text: string; kind: "" | "ok" | "fail" }>({ text: "", kind: "" });
   const sim = useRef({ y: [0.25, 0] as Vec, t: 0, start: [0.25, 0] as Vec, trail: [] as Vec[], failed: false });
   const frameRef = useRef<Frame | null>(null);
 
   const eqs = useMemo(() => equilibria(P, pressures), [pressures]);
-  const standing = useMemo(() => standingEquilibrium(P, pressures), [pressures]);
-  const lin = standing.theta === null ? null : linearization(P, pressures, standing.theta);
   const contours = useMemo(() => {
     const g = sampleGrid(161, 121, TH, OM, (th, om) => energy(P, pressures, th, om));
     const lo = Math.min(...g.values);
@@ -129,7 +132,7 @@ export function Standing({ pressures, setPressures }: { pressures: Pressures; se
   return (
     <section id="standing">
       <h2>
-        <span className="num">2</span>Stability
+        <span className="num">1</span>Hold: a posture is a stable point
       </h2>
       <div className="prose">
         <Placeholder
@@ -140,12 +143,19 @@ export function Standing({ pressures, setPressures }: { pressures: Pressures; se
             "How to read the phase portrait: energy contours of the undamped arm, trajectories of the damped arm",
           ]}
         />
-        <TeX block>{String.raw`K_\text{eff} = K - m g l \cos\theta^* > 0,\qquad \Omega = \sqrt{K_\text{eff} / (m l^2)}`}</TeX>
+        <TeX block>{String.raw`K_\text{eff} = K - m g l \cos\theta^* > 0`}</TeX>
       </div>
       <div className="figure" ref={wrap}>
         <div className="controls">
-          <PressureSliders pressures={pressures} setPressures={setPressures} />
-          <Slider label="damping b" value={b} min={0} max={1} step={0.05} format={(v) => `${v.toFixed(2)} N m s`} onChange={setB} />
+          <Segmented
+            label="muscle pressures"
+            value={example}
+            onChange={(id) => {
+              const e = EXAMPLES.find((x) => x.id === id);
+              if (e) setPressures(e.p);
+            }}
+            options={EXAMPLES.map((e) => ({ value: e.id, label: e.label }))}
+          />
         </div>
         <div className="figure-grid">
           <div>
@@ -169,14 +179,8 @@ export function Standing({ pressures, setPressures }: { pressures: Pressures; se
             <canvas ref={arm.ref} className="plot" role="img" aria-label="Arm following the trajectory" />
           </div>
         </div>
-        <p className="caption">Click in the phase portrait to set the initial state.</p>
+        <p className="caption">Click in the plot to start from another state.</p>
         <div className={`status ${status.kind}`}>{status.text}</div>
-        <div className="readouts">
-          <Readout name="equilibrium θ*" value={standing.theta === null ? "none in range" : `${fmt(standing.theta, 3)} rad`} />
-          <Readout name="K_eff" value={lin ? `${fmt(lin.Keff)} N m/rad` : "–"} />
-          <Readout name="Ω (linear)" value={lin ? `${fmt(lin.omega, 3)} rad/s` : "–"} />
-          <Readout name="period (linear)" value={lin ? `${fmt(lin.period, 3)} s` : "–"} />
-        </div>
       </div>
     </section>
   );

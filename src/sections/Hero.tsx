@@ -37,9 +37,8 @@ export function Hero() {
     <header className="hero">
       <div>
         <h1>Natural Motion</h1>
-        <p className="tagline">
-          Simulations of an arm driven by two antagonistic pneumatic muscles.
-        </p>
+        <p className="tagline">Move with the body’s own dynamics, not against them.</p>
+        <p className="example">Worked example: an arm driven by two antagonistic pneumatic muscles.</p>
         <Placeholder
           points={[
             "Who you are and why this page exists (PhD application, Robot Learning, JKU Linz)",
@@ -55,7 +54,6 @@ export function Hero() {
       </div>
       <div ref={wrap}>
         <canvas ref={ref} className="plot" role="img" aria-label="Animated arm swinging under energy control" />
-        <p className="caption">Driven by the energy controller from section 4; the pressure sum stays at 5 bar.</p>
       </div>
     </header>
   );

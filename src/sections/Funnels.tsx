@@ -24,8 +24,10 @@ export function Funnels() {
   const arm = useCanvas(0.8);
   const { ref: wrap, visible } = useVisible<HTMLDivElement>();
   const [plan, setPlan] = useState<Plan>("chain");
-  const [b, setB] = useState(0.3);
-  const [showBasin, setShowBasin] = useState(false);
+  // without friction by default: the guarantee must not rely on it
+  const [b, setB] = useState(0);
+  // the simulated basin of B is not shown in the talk; set to true to draw it
+  const showBasin = false as boolean;
   const beh = useMemo(() => makeBehaviours(P), []);
   const color: Record<BehaviourId, string> = { A: pal.s1, B: pal.s2, C: pal.s3 };
 
@@ -155,7 +157,7 @@ export function Funnels() {
   return (
     <section id="funnels">
       <h2>
-        <span className="num">5</span>Funnels
+        <span className="num">3</span>Switch: funnels that overlap
       </h2>
       <div className="prose">
         <Placeholder
@@ -167,7 +169,7 @@ export function Funnels() {
             "The funnel is a conservative estimate: compare it with the true basin found by simulation",
           ]}
         />
-        <TeX block>{String.raw`V_i(\theta,\dot\theta) = E(\theta,\dot\theta;\,p_i) - E(\theta_i^*, 0;\,p_i),\qquad \mathcal F_i = \{V_i < c_i\},\qquad c_i = \min_\pm V_i(\pm\theta_{\max}, 0)`}</TeX>
+        <TeX block>{String.raw`\mathcal F_i = \{\,V_i < c_i\,\},\qquad i \to j \ \text{ is safe if the goal of } i \text{ lies in } \mathcal F_j`}</TeX>
       </div>
       <div className="figure" ref={wrap}>
         <div className="controls">
@@ -181,18 +183,14 @@ export function Funnels() {
             ]}
           />
           <Segmented
-            label="damping b"
+            label="friction"
             value={b}
             onChange={setB}
             options={[
-              { value: 0, label: "0" },
-              { value: 0.3, label: "0.3" },
+              { value: 0, label: "off" },
+              { value: 0.3, label: "on" },
             ]}
           />
-          <label className="control-group" style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-            <input type="checkbox" checked={showBasin} onChange={(e) => setShowBasin(e.target.checked)} />
-            simulated basin of B
-          </label>
           <button className="action" onClick={() => (replay.current = 0)}>
             Replay
           </button>

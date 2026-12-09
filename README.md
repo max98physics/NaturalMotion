@@ -25,7 +25,7 @@ Live at [naturalmotion.maximiliankeim.dev](https://naturalmotion.maximiliankeim.
 - `src/App.tsx` – the order of the slides. A slide marked `hidden` stays in the deck but is skipped and not printed; it opens from the overview.
 - `src/deck/` – the slide engine (scaling, keys, overview, print layout).
 - `src/sections/` – one React component per slide on the arm.
-- `src/slides/` – slides drawn as SVG on the full canvas (TeneaX, Lighthouse Studio) and their images.
+- `src/slides/` – the other slides: opening, background, master thesis, TeneaX and Lighthouse Studio (drawn as SVG on the full canvas), the three sketches before the arm and the open questions, with their images.
 - `src/workers/` – heavy grids (equilibrium map, simulated basin) run in a Web Worker.
 
 ## Development

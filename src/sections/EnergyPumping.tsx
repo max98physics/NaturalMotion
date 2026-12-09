@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { drawArm } from "../components/drawArm";
-import { LegendKey, Placeholder, Readout, Slider, TeX } from "../components/ui";
+import { LegendKey, Placeholder, Segmented, TeX } from "../components/ui";
 import { useAnimationLoop, useCanvas, useVisible } from "../lib/canvas";
 import { clipToFrame, drawAxes, fmt, makeFrame, polyline, sx, sy } from "../lib/plot";
 import { usePalette } from "../lib/theme";
@@ -15,15 +15,22 @@ import {
 
 const T = 90;
 
+/** The three cases shown in the talk: target energy in J and gain. */
+const EXAMPLES = [
+  { id: "small", label: "small swing · Ē = 1.0 J", target: 1.0, gamma: 0.5 },
+  { id: "large", label: "large swing · Ē = 1.6 J", target: 1.6, gamma: 0.5 },
+  { id: "over", label: "too much gain · γ = 2", target: 1.6, gamma: 2 },
+];
+
 export function EnergyPumping() {
   const pal = usePalette();
   const energyPlot = useCanvas(2.4);
   const dpPlot = useCanvas(4.2);
   const arm = useCanvas(0.8);
   const { ref: wrap, visible } = useVisible<HTMLDivElement>();
-  const [target, setTarget] = useState(1);
-  const [gamma, setGamma] = useState(0.5);
-  const [b, setB] = useState(0.3);
+  const [example, setExample] = useState("small");
+  const { target, gamma } = EXAMPLES.find((e) => e.id === example) ?? EXAMPLES[0];
+  const b = 0.3;
   const P = useMemo(() => ({ ...DEFAULT_ARM, b }), [b]);
   const settings = { target, gamma, b };
   const run = useMemo(() => simulateEnergyControl(P, { target, gamma, b }, [0.01, 0], T), [P, target, gamma, b]);
@@ -123,7 +130,7 @@ export function EnergyPumping() {
   return (
     <section id="energy">
       <h2>
-        <span className="num">4</span>Energy control
+        <span className="num">2</span>Swing: a controller sets the energy
       </h2>
       <div className="prose">
         <Placeholder
@@ -135,13 +142,16 @@ export function EnergyPumping() {
             "Above the energy of the valid-range edge the arm hits its limits",
           ]}
         />
-        <TeX block>{String.raw`\Delta p = \operatorname{clip}\!\left(\frac{\gamma\,(\bar E - E)\,\dot\theta}{c_\Delta},\ \pm\Delta p_{\max}\right),\qquad \dot E = \gamma(\bar E - E)\,\dot\theta^2 - b\,\dot\theta^2`}</TeX>
+        <TeX block>{String.raw`\Delta p \,\propto\, \gamma\,(\bar E - E)\,\dot\theta \qquad\Longrightarrow\qquad E \;\to\; \bar E - b/\gamma`}</TeX>
       </div>
       <div className="figure" ref={wrap}>
         <div className="controls">
-          <Slider label="target energy Ē" value={target} min={0.1} max={1.6} step={0.05} format={(v) => `${v.toFixed(2)} J`} onChange={setTarget} />
-          <Slider label="gain γ" value={gamma} min={0.1} max={2} step={0.05} format={(v) => v.toFixed(2)} onChange={setGamma} />
-          <Slider label="damping b" value={b} min={0} max={1} step={0.05} format={(v) => `${v.toFixed(2)} N m s`} onChange={setB} />
+          <Segmented
+            label="example"
+            value={example}
+            onChange={setExample}
+            options={EXAMPLES.map((e) => ({ value: e.id, label: e.label }))}
+          />
         </div>
         <div className="figure-grid">
           <div>
@@ -164,11 +174,6 @@ export function EnergyPumping() {
             : isSettled
               ? `Settles at E ≈ ${fmt(settled, 3)} J.`
               : `Not settled after ${T} s, E ≈ ${fmt(settled, 3)} J.`}
-        </div>
-        <div className="readouts">
-          <Readout name="prediction E*" value={`${fmt(Estar, 3)} J`} />
-          <Readout name="simulated (last 5 s)" value={run.failedAt === null ? `${fmt(settled, 3)} J` : "–"} />
-          <Readout name="edge energy" value={`${fmt(Eedge, 3)} J`} />
         </div>
       </div>
     </section>

@@ -1,12 +1,11 @@
 import { useEffect, useMemo } from "react";
 import { drawArm } from "../components/drawArm";
-import { Placeholder, Readout, LegendKey, TeX } from "../components/ui";
+import { Placeholder, LegendKey, TeX } from "../components/ui";
 import { PressureSliders } from "../components/PressureSliders";
 import { useCanvas } from "../lib/canvas";
-import { clipToFrame, drawAxes, drawInvalidBands, fmt, makeFrame, marker, sx, sy } from "../lib/plot";
+import { clipToFrame, drawAxes, drawInvalidBands, makeFrame, marker, sx, sy } from "../lib/plot";
 import { usePalette } from "../lib/theme";
 import {
-  contractions,
   DEFAULT_ARM as P,
   equilibria,
   gravityStiffness,
@@ -28,7 +27,6 @@ export function Model({ pressures, setPressures }: { pressures: Pressures; setPr
   const eqs = useMemo(() => equilibria(P, pressures), [pressures]);
   const standing = useMemo(() => standingEquilibrium(P, pressures), [pressures]);
   const shown = standing.theta ?? th0;
-  const [e1, e2] = contractions(P, shown);
 
   useEffect(() => {
     const ctx = torque.context();
@@ -70,9 +68,7 @@ export function Model({ pressures, setPressures }: { pressures: Pressures; setPr
 
   return (
     <section id="model">
-      <h2>
-        <span className="num">1</span>Model
-      </h2>
+      <h2>The arm: two muscles, one joint</h2>
       <div className="prose">
         <Placeholder
           points={[
@@ -84,10 +80,7 @@ export function Model({ pressures, setPressures }: { pressures: Pressures; setPr
           ]}
         />
         <TeX block>
-          {String.raw`\tau_m = r(F_1 - F_2) = -K(p)\,\bigl(\theta - \theta_0(p)\bigr),\qquad K = \kappa\,(p_1 + p_2),\qquad \theta_0 = C\,\frac{p_1 - p_2}{p_1 + p_2}`}
-        </TeX>
-        <TeX block>
-          {String.raw`m l^2\,\ddot\theta = m g l \sin\theta - K\,(\theta - \theta_0) - b\,\dot\theta,\qquad \kappa = \frac{r^2 k_0}{L_0\,\varepsilon_{\max}},\quad C = \frac{L_0(\varepsilon_{\max} - \varepsilon_0)}{r}`}
+          {String.raw`m l^2\,\ddot\theta = m g l \sin\theta - K\,(\theta - \theta_0) - b\,\dot\theta,\qquad K = \kappa\,(p_1 + p_2),\qquad \theta_0 = C\,\frac{p_1 - p_2}{p_1 + p_2}`}
         </TeX>
       </div>
 
@@ -108,18 +101,8 @@ export function Model({ pressures, setPressures }: { pressures: Pressures; setPr
           </div>
           <div>
             <canvas ref={arm.ref} className="plot" role="img" aria-label="Arm at its equilibrium" />
-            <p className="caption">Arm at θ*, dashed line at the rest angle θ₀.</p>
           </div>
         </div>
-        <div className="readouts">
-          <Readout name="stiffness K" value={`${fmt(K)} N m/rad`} />
-          <Readout name="rest angle θ₀" value={`${fmt(th0, 3)} rad`} />
-          <Readout name="equilibrium θ*" value={standing.theta === null ? "none in range" : `${fmt(standing.theta, 3)} rad`} />
-          <Readout name="contraction ε₁ / ε₂" value={`${fmt(e1, 3)} / ${fmt(e2, 3)}`} />
-        </div>
-        <p className="caption">
-          Equilibria lie at the intersections. They are stable where the muscle curve is steeper than the gravity curve.
-        </p>
       </div>
     </section>
   );

@@ -162,6 +162,13 @@ header.hero .tagline {
   max-width: 22em;
 }
 
+header.hero .example {
+  font-size: 1.05rem;
+  color: var(--muted);
+  margin: 0;
+  max-width: 26em;
+}
+
 header.hero .footnote {
   color: var(--muted);
   font-size: 0.8rem;
@@ -276,6 +283,27 @@ canvas.plot {
   align-items: stretch;
   gap: 16px;
   margin-bottom: 20px;
+}
+
+/* in the side panel the choices of a group stack: one full-width row each */
+.figure .controls .control-group {
+  align-items: stretch;
+}
+
+.figure .controls .segmented {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.figure .controls .segmented button {
+  text-align: left;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.figure .controls .segmented button + button {
+  border-left: 0;
+  border-top: 1px solid var(--ink);
 }
 
 .controls > button.action {
@@ -545,6 +573,112 @@ button.action.primary:hover {
 
 .text-slide li {
   margin-bottom: 0.75em;
+}
+
+/* three small phase planes with a word each */
+.text-slide.skills .cols {
+  margin-top: 64px;
+  gap: 72px;
+}
+
+.text-slide.skills .picto {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+}
+
+.picto .axes path {
+  stroke: var(--grid);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.picto text {
+  fill: var(--muted);
+  font-size: 20px;
+  font-family: var(--font);
+}
+
+.picto .labels text {
+  fill: var(--ink);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.picto .traj {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.picto .goal {
+  fill: var(--ink);
+}
+
+.picto .orbit {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 3.5;
+}
+
+.picto .orbit.faint {
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+
+.picto .arrow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.picto .head {
+  fill: var(--ink);
+}
+
+.picto .funnel {
+  stroke-width: 2;
+  fill-opacity: 0.16;
+}
+
+.picto .funnel.a { fill: var(--series-1); stroke: var(--series-1); }
+.picto .funnel.c { fill: var(--series-3); stroke: var(--series-3); }
+.picto .funnel.b { fill: var(--series-2); stroke: var(--series-2); }
+
+.text-slide.skills h3 {
+  font-size: 1.7rem;
+  font-weight: 600;
+  margin: 28px 0 8px;
+}
+
+.text-slide.skills h3 .num {
+  color: var(--muted);
+  margin-right: 0.5em;
+}
+
+.text-slide.skills p {
+  font-size: 1.1rem;
+  color: var(--ink-2);
+  margin: 0;
+}
+
+/* closing slide: a few large questions */
+.text-slide.questions ol {
+  margin: 72px 0 0;
+  padding-left: 1.4em;
+  font-size: 1.5rem;
+  max-width: 1500px;
+}
+
+.text-slide.questions li {
+  margin-bottom: 1.3em;
+  padding-left: 0.4em;
+}
+
+.text-slide.questions li::marker {
+  color: var(--muted);
 }
 
 /* three stations: large lines, joined by a vertical line with a dot each */
