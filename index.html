@@ -7,11 +7,12 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Natural Motion</title>
     <script>
-      // apply a stored theme before the first paint
+      // white is the default; black only if it was chosen with the toggle
+      var t = "light";
       try {
-        var t = localStorage.getItem("theme");
-        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        if (localStorage.getItem("deck-theme") === "dark") t = "dark";
       } catch (e) {}
+      document.documentElement.dataset.theme = t;
     </script>
   </head>
   <body>

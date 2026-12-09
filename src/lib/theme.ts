@@ -46,7 +46,7 @@ function readPalette(): Palette {
 
 export type Theme = "light" | "dark";
 
-/** The chosen theme (data-theme on <html>), else the OS setting. */
+/** The theme set on <html> (index.html sets white unless black was chosen), else the OS setting. */
 function currentTheme(): Theme {
   const t = document.documentElement.dataset.theme;
   if (t === "light" || t === "dark") return t;
@@ -72,7 +72,7 @@ export function useTheme(): [Theme, (t: Theme) => void] {
   const choose = (t: Theme) => {
     document.documentElement.dataset.theme = t;
     try {
-      localStorage.setItem("theme", t);
+      localStorage.setItem("deck-theme", t);
     } catch {
       // storage blocked: the choice lasts until reload
     }
