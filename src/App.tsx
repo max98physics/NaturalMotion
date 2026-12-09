@@ -10,7 +10,7 @@ import { Modes } from "./sections/Modes";
 import { Outlook } from "./sections/Outlook";
 import { Standing } from "./sections/Standing";
 import { Background, Path } from "./slides/Background";
-import { OpenQuestions, References, ThreeSkills } from "./slides/Concept";
+import { ManyJoints, OpenQuestions, References, SwitchManifolds, ThreeSkills } from "./slides/Concept";
 import { LighthouseStudio, TeneaxDefs, TeneaxFuture, TeneaxGoal, TeneaxProgress } from "./slides/Teneax";
 import { ThesisEddington, ThesisInference, ThesisQuestion, ThesisSimulation, ThesisThreshold } from "./slides/Thesis";
 
@@ -90,6 +90,12 @@ export function App() {
         </Slide>
         <Slide title="3 Switch" section={MOTION}>
           <Funnels />
+        </Slide>
+        <Slide title="More joints" section={MOTION}>
+          <ManyJoints />
+        </Slide>
+        <Slide title="Switching between eigenmanifolds" section={MOTION}>
+          <SwitchManifolds />
         </Slide>
         <Slide title="Open questions" section={MOTION}>
           <OpenQuestions />

@@ -132,6 +132,122 @@ export function OpenQuestions() {
   );
 }
 
+/**
+ * Sketch of a state space with two eigenmanifolds: two surfaces that meet in the
+ * equilibrium, each covered by closed orbits. `mode` chooses what is marked on top.
+ */
+function Sheets({ mode }: { mode: "pull" | "switch" }) {
+  const cx = 380;
+  const cy = 300;
+  const ring1 = [62, 112, 162, 212];
+  const ring2 = [52, 98, 144, 190];
+  return (
+    <svg className="sheets" viewBox="0 0 760 580" aria-hidden>
+      <defs>
+        <marker id={`sheets-arrow-${mode}`} viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <path d="M0,1 L9,5 L0,9 Z" className="head" />
+        </marker>
+      </defs>
+      <g transform={`rotate(-16 ${cx} ${cy})`} className="sheet one">
+        <ellipse className="face" cx={cx} cy={cy} rx={ring1[3]} ry={ring1[3] * 0.36} />
+        {ring1.map((r, i) => (
+          <ellipse key={r} className={i === 2 ? "orbit marked" : "orbit"} cx={cx} cy={cy} rx={r} ry={r * 0.36} />
+        ))}
+      </g>
+      <g transform={`rotate(22 ${cx} ${cy})`} className="sheet two">
+        <ellipse className="face" cx={cx} cy={cy} rx={ring2[3] * 0.4} ry={ring2[3]} />
+        {ring2.map((r, i) => (
+          <ellipse key={r} className={mode === "switch" && i === 2 ? "orbit marked" : "orbit"} cx={cx} cy={cy} rx={r * 0.4} ry={r} />
+        ))}
+      </g>
+      <path className="leader" d={`M${cx - 8},${cy + 10} L${cx - 150},${cy + 212}`} />
+      <circle className="goal" cx={cx} cy={cy} r="8" />
+      <g className="labels">
+        <text x={cx + 222} y={cy - 78}>
+          mode 1
+        </text>
+        <text x={cx - 150} y={cy - 196}>
+          mode 2
+        </text>
+        <text x={cx - 300} y={cy + 236} className="quiet">
+          equilibrium: the surfaces meet here
+        </text>
+      </g>
+      {mode === "pull" ? (
+        <g>
+          <circle className="state" cx="660" cy="430" r="9" />
+          <path className="arrow dashed" d="M648,422 C610,404 574,380 548,350" markerEnd="url(#sheets-arrow-pull)" />
+          <text className="quiet" x="748" y="470" textAnchor="end">
+            a state beside the surface
+          </text>
+        </g>
+      ) : (
+        <g>
+          <path className="arrow" d="M530,250 C520,150 470,110 410,150" markerEnd="url(#sheets-arrow-switch)" />
+          <text className="mark" x="520" y="140">
+            ?
+          </text>
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/** After the demo: what changes with more joints. From the literature, concept only. */
+export function ManyJoints() {
+  return (
+    <section className="text-slide beyond">
+      <p className="kicker">From the literature · not my own calculation</p>
+      <h2>More joints: one surface per mode</h2>
+      <div className="cols">
+        <ul>
+          <li>
+            Each mode is a two-dimensional surface in state space, an <strong>eigenmanifold</strong>. On it lie periodic orbits, ordered
+            by energy.
+          </li>
+          <li>With one joint the surface is the whole phase plane. With more joints it is thin: most states lie beside it.</li>
+          <li>
+            A controller with two terms: one pulls the state onto the surface, one sets the energy. On the target orbit both are zero.
+          </li>
+        </ul>
+        <div>
+          <Sheets mode="pull" />
+          <p className="caption">
+            Albu-Schäffer, Della Santina 2020 · Della Santina, Albu-Schäffer 2021 (simulated on an arm with three joints)
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The step the research plan is about: going from one eigenmanifold to another. */
+export function SwitchManifolds() {
+  return (
+    <section className="text-slide beyond">
+      <p className="kicker">What I want to work on · nothing computed yet</p>
+      <h2>Switching between eigenmanifolds</h2>
+      <div className="cols">
+        <div>
+          <p className="lead">Holding one mode and changing its energy is studied. How to change the mode is the open step.</p>
+          <ol>
+            <li>
+              <strong>Through the equilibrium.</strong> All surfaces meet there. Safe, but the momentum is lost.
+            </li>
+            <li>
+              <strong>Through funnels,</strong> as on the single arm. The hard part: funnels in many dimensions.
+            </li>
+            <li>
+              <strong>By shaping or learning.</strong> Move the surfaces with the pressures, or learn when to switch.
+            </li>
+          </ol>
+        </div>
+        <Sheets mode="switch" />
+      </div>
+    </section>
+  );
+}
+
 /** Last slide: the four papers the part on natural motion builds on. */
 export function References() {
   const papers = [

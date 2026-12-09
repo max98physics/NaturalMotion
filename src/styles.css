@@ -688,6 +688,91 @@ button.action.primary:hover {
   color: var(--muted);
 }
 
+/* two concept slides after the demo: text on the left, sketch of two eigenmanifolds on the right */
+.text-slide.beyond .cols {
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.text-slide.beyond ul,
+.text-slide.beyond ol {
+  font-size: 1.25rem;
+}
+
+.text-slide.beyond .lead {
+  font-size: 1.25rem;
+  margin: 0 0 1.1em;
+}
+
+.sheets {
+  display: block;
+  width: 100%;
+}
+
+.sheets .face {
+  stroke: none;
+  fill-opacity: 0.1;
+}
+
+.sheets .orbit {
+  fill: none;
+  stroke-width: 2;
+  opacity: 0.75;
+}
+
+.sheets .orbit.marked {
+  stroke-width: 5;
+  opacity: 1;
+}
+
+.sheets .one .face { fill: var(--series-1); }
+.sheets .one .orbit { stroke: var(--series-1); }
+.sheets .two .face { fill: var(--series-2); }
+.sheets .two .orbit { stroke: var(--series-2); }
+
+.sheets .goal,
+.sheets .state {
+  fill: var(--ink);
+}
+
+.sheets text {
+  font-family: var(--font);
+  font-size: 24px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.sheets text.quiet {
+  font-weight: 400;
+  font-size: 20px;
+  fill: var(--muted);
+}
+
+.sheets text.mark {
+  font-size: 56px;
+}
+
+.sheets .arrow {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.sheets .arrow.dashed {
+  stroke-dasharray: 8 7;
+}
+
+.sheets .head {
+  fill: var(--ink);
+}
+
+.sheets .leader {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
 /* last slide: four papers, each with the part of the talk it belongs to */
 .text-slide.papers ul {
   list-style: none;
