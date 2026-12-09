@@ -666,15 +666,22 @@ button.action.primary:hover {
 
 /* closing slide: a few large questions */
 .text-slide.questions ol {
-  margin: 72px 0 0;
+  margin: 56px 0 0;
   padding-left: 1.4em;
-  font-size: 1.5rem;
-  max-width: 1500px;
+  font-size: 1.4rem;
+  max-width: 1560px;
 }
 
 .text-slide.questions li {
-  margin-bottom: 1.3em;
+  margin-bottom: 1.05em;
   padding-left: 0.4em;
+}
+
+.text-slide.questions .note {
+  display: block;
+  margin-top: 0.35em;
+  font-size: 1.05rem;
+  color: var(--muted);
 }
 
 .text-slide.questions li::marker {

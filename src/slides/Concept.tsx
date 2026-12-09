@@ -106,15 +106,20 @@ export function OpenQuestions() {
       <h2>Open questions</h2>
       <ol>
         <li>
-          <strong>Beyond soft robots.</strong> Can a robot with motors get the same natural motions, if we shape the torque curve of its
-          actuators?
+          <strong>External forces.</strong> All of this is for an arm that stands by itself. What happens when a force acts from
+          outside?
+          <span className="note">A slow force shifts the equilibrium. A push tests the funnel. Contact changes the dynamics.</span>
+        </li>
+        <li>
+          <strong>Beyond soft robots.</strong> A motor can imitate a spring by control. Is that enough for natural motion, or does the
+          body need real elasticity?
         </li>
         <li>
           <strong>Beyond humanoids.</strong> Robots built for one medium: on land, in water, in the air.
         </li>
         <li>
-          <strong>Design.</strong> How do we build a body whose natural motions already are the stable behaviour? A dead fish holds its
-          position in a current.
+          <strong>Design.</strong> How do we build a body whose natural motions already are the stable behaviour? A dead fish can hold
+          its place in a vortex wake, without any control.
         </li>
       </ol>
     </section>
