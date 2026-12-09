@@ -118,8 +118,7 @@ export function OpenQuestions() {
           <strong>Beyond humanoids.</strong> Robots built for one medium: on land, in water, in the air.
         </li>
         <li>
-          <strong>Design.</strong> How do we build a body whose natural motions already are the stable behaviour? A dead fish can hold
-          its place in a vortex wake, without any control.
+          <strong>Design.</strong> How do we build a body whose natural motions already are the stable behaviour?
         </li>
       </ol>
     </section>
