@@ -1,6 +1,7 @@
 import { Children, isValidElement, useCallback, useEffect, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { ThemeToggle } from "../components/ui";
 import { SlideActive } from "../lib/slide";
+import { useTheme, type Theme } from "../lib/theme";
 import "./deck.css";
 
 const W = 1920;
@@ -31,9 +32,14 @@ const isField = (t: EventTarget | null) => t instanceof HTMLElement && (/^(INPUT
  * The footer of every slide shows today's date.
  *
  * Keys: right / space / page down = next, left / page up = back, Home / End,
- * F = full screen, O or Esc = overview, P = print (save as PDF, one slide per page).
+ * F = full screen, O or Esc = overview, P = print (one slide per page).
+ *
+ * `pdf` names a ready-made PDF of the deck per theme; the PDF button downloads it.
+ * Not every browser lets a page choose the paper size (Safari prints the slides on
+ * upright A4), so the file is more reliable than printing. Without `pdf` the button prints.
  */
-export function Deck({ children }: { children: ReactNode }) {
+export function Deck({ children, pdf }: { children: ReactNode; pdf?: Record<Theme, string> }) {
+  const [theme] = useTheme();
   const slides = Children.toArray(children).filter((c): c is ReactElement<SlideProps> => isValidElement(c));
   const shown = slides.map((s, i) => (s.props.hidden ? -1 : i)).filter((i) => i >= 0);
   const sections = [...new Set(slides.map((s) => s.props.section).filter((x): x is string => !!x))];
@@ -205,9 +211,15 @@ export function Deck({ children }: { children: ReactNode }) {
         <button onClick={fullscreen} title="Full screen (F)">
           Full screen
         </button>
-        <button onClick={() => window.print()} title="Print or save as PDF (P)">
-          PDF
-        </button>
+        {pdf ? (
+          <a className="button" href={pdf[theme]} download title="Download the slides as a PDF in landscape format">
+            PDF
+          </a>
+        ) : (
+          <button onClick={() => window.print()} title="Print or save as PDF (P)">
+            PDF
+          </button>
+        )}
         <ThemeToggle />
       </nav>
     </>

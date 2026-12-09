@@ -18,6 +18,13 @@ const BACKGROUND = "My background";
 const TENEAX = "TeneaX";
 const MOTION = "Natural Motion";
 
+// Ready-made PDFs of the deck in public/, one per theme. They are snapshots:
+// export them again after the slides change.
+const PDF = {
+  light: `${import.meta.env.BASE_URL}talk-white.pdf`,
+  dark: `${import.meta.env.BASE_URL}talk-black.pdf`,
+};
+
 /**
  * The talk, one <Slide> per page. Change the order here.
  * A slide marked `hidden` stays in the deck but is skipped and not printed;
@@ -29,7 +36,7 @@ export function App() {
   return (
     <>
       <TeneaxDefs />
-      <Deck>
+      <Deck pdf={PDF}>
         <Slide title="Maximilian Keim" section={BACKGROUND}>
           <Background />
         </Slide>

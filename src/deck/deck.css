@@ -128,17 +128,20 @@ body {
   opacity: 1;
 }
 
-#deck-bar > button {
+#deck-bar > button,
+#deck-bar > a.button {
   background: transparent;
   color: var(--ink);
   border: 0;
   padding: 8px 10px;
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
 }
 
-#deck-bar > button:hover {
+#deck-bar > button:hover,
+#deck-bar > a.button:hover {
   background: var(--invalid);
 }
 

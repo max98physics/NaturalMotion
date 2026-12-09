@@ -11,7 +11,10 @@ The page is a slide deck: every slide is a 1920 x 1080 canvas scaled to the wind
 | left arrow, page up | previous slide |
 | F | full screen |
 | O or Esc | overview of all slides |
-| P | print; "Save as PDF" gives one slide per page |
+| P | print, one slide per page (Chrome; Safari ignores the page size) |
+
+The PDF button downloads `public/talk-white.pdf` or `public/talk-black.pdf`, depending on the theme.
+Both are snapshots of the deck in landscape format and have to be exported again after the slides change.
 
 Live at [naturalmotion.maximiliankeim.dev](https://naturalmotion.maximiliankeim.dev).
 
