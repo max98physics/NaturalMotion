@@ -10,7 +10,7 @@ import { Modes } from "./sections/Modes";
 import { Outlook } from "./sections/Outlook";
 import { Standing } from "./sections/Standing";
 import { Background, Path } from "./slides/Background";
-import { OpenQuestions, ThreeSkills } from "./slides/Concept";
+import { OpenQuestions, References, ThreeSkills } from "./slides/Concept";
 import { LighthouseStudio, TeneaxDefs, TeneaxFuture, TeneaxGoal, TeneaxProgress } from "./slides/Teneax";
 import { ThesisEddington, ThesisInference, ThesisQuestion, ThesisSimulation, ThesisThreshold } from "./slides/Thesis";
 
@@ -93,6 +93,9 @@ export function App() {
         </Slide>
         <Slide title="Open questions" section={MOTION}>
           <OpenQuestions />
+        </Slide>
+        <Slide title="Papers" section={MOTION}>
+          <References />
         </Slide>
 
         {/* not part of the talk: the pressure map and the double arm */}

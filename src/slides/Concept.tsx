@@ -106,8 +106,15 @@ export function OpenQuestions() {
       <h2>Open questions</h2>
       <ol>
         <li>
-          <strong>External forces.</strong> All of this is for an arm that stands by itself. What happens when a force acts from
-          outside?
+          <strong>From swing to swing.</strong> How do I get from an oscillation around A to an oscillation around B?
+          <span className="note">
+            Idea: the funnel becomes a band of energies around the orbit at B. Switch the set point once the state is inside, best
+            where the two orbits cross. The energy controller does the rest.
+          </span>
+        </li>
+        <li>
+          <strong>External forces.</strong> What if many forces act from outside and keep changing? Then equilibria, orbits and
+          funnels all have to be computed again.
           <span className="note">A slow force shifts the equilibrium. A push tests the funnel. Contact changes the dynamics.</span>
         </li>
         <li>
@@ -121,6 +128,59 @@ export function OpenQuestions() {
           <strong>Design.</strong> How do we build a body whose natural motions already are the stable behaviour?
         </li>
       </ol>
+    </section>
+  );
+}
+
+/** Last slide: the four papers the part on natural motion builds on. */
+export function References() {
+  const papers = [
+    {
+      tag: "Natural motions",
+      who: "Albu-Schäffer, Della Santina (2020)",
+      title: "A review on nonlinear modes in conservative mechanical systems",
+      where: "Annual Reviews in Control 50, 49–71",
+      take: "What a natural motion of a nonlinear robot is: an eigenmanifold.",
+    },
+    {
+      tag: "Swing",
+      who: "Della Santina, Albu-Schäffer (2021)",
+      title: "Exciting efficient oscillations in nonlinear mechanical systems through eigenmanifold stabilization",
+      where: "IEEE Control Systems Letters 5(6), 1916–1921",
+      take: "A controller that pulls onto the eigenmanifold and sets the energy.",
+    },
+    {
+      tag: "Switch",
+      who: "Burridge, Rizzi, Koditschek (1999)",
+      title: "Sequential composition of dynamically dexterous robot behaviors",
+      where: "Int. Journal of Robotics Research 18(6), 534–555",
+      take: "The origin of funnels: each controller ends inside the funnel of the next.",
+    },
+    {
+      tag: "Switch",
+      who: "Majumdar, Tedrake (2017)",
+      title: "Funnel libraries for real-time robust feedback motion planning",
+      where: "Int. Journal of Robotics Research 36(8), 947–982",
+      take: "Funnels that are computed, hold under disturbances and are chained at run time.",
+    },
+  ];
+  return (
+    <section className="text-slide papers">
+      <h2>The papers this builds on</h2>
+      <ul>
+        {papers.map((p) => (
+          <li key={p.title}>
+            <span className="tag">{p.tag}</span>
+            <span>
+              <strong>{p.title}</strong>
+              <span className="where">
+                {p.who} · {p.where}
+              </span>
+              <span className="take">{p.take}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
