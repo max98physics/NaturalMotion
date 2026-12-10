@@ -10,7 +10,7 @@ import { Modes } from "./sections/Modes";
 import { Outlook } from "./sections/Outlook";
 import { Standing } from "./sections/Standing";
 import { Background, Path } from "./slides/Background";
-import { LyapunovDesign, ManyJoints, OpenQuestions, References, SwitchManifolds, ThreeSkills } from "./slides/Concept";
+import { FunnelDesign, LyapunovDesign, ManyJoints, OpenQuestions, References, SwitchManifolds, ThreeSkills } from "./slides/Concept";
 import { LighthouseStudio, TeneaxDefs, TeneaxFuture, TeneaxGoal, TeneaxProgress } from "./slides/Teneax";
 import { ThesisEddington, ThesisInference, ThesisQuestion, ThesisSimulation, ThesisThreshold } from "./slides/Thesis";
 
@@ -102,6 +102,9 @@ export function App() {
         {/* backup: after the last slide of the talk, for questions */}
         <Slide title="Backup: Lyapunov design" section={BACKUP}>
           <LyapunovDesign />
+        </Slide>
+        <Slide title="Backup: funnels" section={BACKUP}>
+          <FunnelDesign />
         </Slide>
         <Slide title="Backup: Eddington bias" section={BACKUP}>
           <ThesisEddington />

@@ -1082,3 +1082,56 @@ svg.teneax path.accent { fill: var(--tx-blue); }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Backup: funnels, four steps and the three checks */
+.text-slide.funnel-design .cols {
+  grid-template-columns: 1.5fr 0.8fr;
+  align-items: start;
+  gap: 48px;
+  margin-top: 18px;
+}
+
+.text-slide.funnel-design ol {
+  font-size: 1.05rem;
+}
+
+.text-slide.funnel-design li {
+  margin-bottom: 0.3em;
+}
+
+.text-slide.funnel-design .checks {
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  margin-top: 0.6em;
+}
+
+.text-slide.funnel-design .checks th,
+.text-slide.funnel-design .checks td {
+  text-align: left;
+  padding: 10px 14px 10px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: bottom;
+}
+
+.text-slide.funnel-design .checks th {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.text-slide.funnel-design .takeaway {
+  margin-top: 16px;
+}
+
+.text-slide.funnel-design .checks td {
+  white-space: nowrap;
+}
+
+.text-slide.funnel-design .checks th:nth-child(2) {
+  width: 11em;
+}
+
+.text-slide.design .conditions {
+  font-size: 1.2rem;
+  margin: 14px 0 0;
+}

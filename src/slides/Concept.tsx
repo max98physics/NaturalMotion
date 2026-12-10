@@ -337,6 +337,10 @@ export function LyapunovDesign() {
       <h2>
         <span className="num">2.1</span>How the controller is found: Lyapunov design
       </h2>
+      <p className="conditions">
+        A Lyapunov function has to meet two conditions: <TeX>{String.raw`\tilde V > 0`}</TeX> away from the target, and{" "}
+        <TeX>{String.raw`\dot{\tilde V} \le 0`}</TeX> along every motion.
+      </p>
       <div className="cols">
         <ol>
           <li>
@@ -368,6 +372,73 @@ export function LyapunovDesign() {
       </div>
       <p className="takeaway">
         Push in the direction of motion while the energy is too low, brake when it is too high. The two pressures follow from u. With friction the arm settles slightly lower, at E* = Ē − b/γ.
+      </p>
+    </section>
+  );
+}
+
+/** Backup after the Lyapunov slide: how the funnels of "3 Switch" are computed, with the numbers. */
+export function FunnelDesign() {
+  const rows: [string, string, string, string][] = [
+    ["A → B", "0.649", "0.550", "not guaranteed"],
+    ["A → C", "0.161", "1.287", "safe"],
+    ["C → B", "0.163", "0.550", "safe"],
+  ];
+  return (
+    <section className="text-slide design funnel-design">
+      <h2>
+        <span className="num">3.1</span>How the funnels are found
+      </h2>
+      <div className="cols">
+        <ol>
+          <li>
+            <p>
+              <strong>Lyapunov function of posture i:</strong> the energy at its fixed pressures, set to zero at the posture.
+            </p>
+            <TeX block>{String.raw`\tilde V_i = E_i(\theta,\dot\theta) - E_i(\theta_i^*,0), \qquad E_i = \tfrac12 m l^2\dot\theta^2 + \tfrac12 K\theta^2 + m g l\cos\theta - c\,u_i\,\theta`}</TeX>
+          </li>
+          <li>
+            <p>
+              <strong>It never increases:</strong> only friction changes it.
+            </p>
+            <TeX block>{String.raw`\dot{\tilde V}_i = -\,b\,\dot\theta^2 \;\le\; 0`}</TeX>
+          </li>
+          <li>
+            <p>
+              <strong>Level:</strong> its value at the nearer edge of the valid range, at rest.
+            </p>
+            <TeX block>{String.raw`c_i = \min\big(\tilde V_i(+\theta_{\max},0),\; \tilde V_i(-\theta_{\max},0)\big), \qquad \mathcal F_i = \{\,\tilde V_i < c_i\,\}`}</TeX>
+          </li>
+          <li>
+            <p>
+              <strong>A switch i → j is safe</strong> if the old posture lies in the new funnel.
+            </p>
+            <TeX block>{String.raw`\tilde V_j(\theta_i^*,0) < c_j`}</TeX>
+          </li>
+        </ol>
+        <table className="checks">
+          <thead>
+            <tr>
+              <th>switch</th>
+              <th>Ṽ of the new posture, at the old one [J]</th>
+              <th>level c [J]</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r[0]}>
+                {r.map((cell, k) => (
+                  <td key={k}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="takeaway">
+        A state inside the funnel can never reach the edge of the valid range. The funnel is a guaranteed estimate, not the true basin of attraction, and it
+        depends on the model.
       </p>
     </section>
   );
