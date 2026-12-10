@@ -290,6 +290,48 @@ function Bowl() {
   );
 }
 
+/** Sketch for the Lyapunov slide: the phase plane with one closed orbit per energy, the target orbit marked. */
+function Orbits() {
+  const cx = 290;
+  const cy = 160;
+  const ax = 46; // half axes of the innermost ring
+  const ay = 27;
+  const rings = [1, 1.9, 2.8, 3.7];
+  const goal = 2.8;
+  // the way from the inner orbit to the target orbit, clockwise as in the phase plane
+  const way: string[] = [];
+  const turns = 1.62 * Math.PI;
+  for (let k = 0; k <= 60; k++) {
+    const phi = -(turns * k) / 60;
+    const a = 1 + ((goal - 0.16 - 1) * k) / 60;
+    way.push(`${(cx + a * ax * Math.cos(phi)).toFixed(1)},${(cy - a * ay * Math.sin(phi)).toFixed(1)}`);
+  }
+  return (
+    <svg className="bowl orbits" viewBox="0 0 560 330" role="img" aria-label="Phase plane: one closed orbit per energy, the target orbit marked">
+      <defs>
+        <marker id="orbit-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" className="head" />
+        </marker>
+      </defs>
+      <path className="axis" d={`M70,${cy} H520 M${cx},312 V10`} />
+      <text className="lab" x={524} y={cy + 30} textAnchor="end">
+        θ
+      </text>
+      <text className="lab" x={cx + 12} y={26}>
+        θ̇
+      </text>
+      {rings.map((k) => (
+        <ellipse key={k} className={k === goal ? "goal" : "ring"} cx={cx} cy={cy} rx={k * ax} ry={k * ay} />
+      ))}
+      <text className="lab" x={cx + goal * ax + 10} y={cy - 12}>
+        Ē
+      </text>
+      <polyline className="roll" points={way.join(" ")} markerEnd="url(#orbit-arrow)" />
+      <circle className="ball" cx={cx + ax} cy={cy} r={11} />
+    </svg>
+  );
+}
+
 /** After "2 Swing": how the energy controller is found, in three steps. */
 export function LyapunovDesign() {
   return (
@@ -300,15 +342,15 @@ export function LyapunovDesign() {
         <ol>
           <li>
             <p>
-              <strong>Measure the distance to the goal</strong> with one number that is zero only at the target energy.
+              <strong>The natural motions are closed orbits, one per energy.</strong> Energy picks the motion, so measure the distance to the target energy:
             </p>
             <TeX block>{String.raw`V = \tfrac12\,(\bar E - E)^2 \;\ge\; 0`}</TeX>
           </li>
           <li>
             <p>
-              <strong>See how the input changes it.</strong> The energy balance gives, without friction:
+              <strong>See how the input changes it.</strong> Take the energy balance and leave friction aside for now:
             </p>
-            <TeX block>{String.raw`\dot E = c\,u\,\dot\theta \quad\Longrightarrow\quad \dot V = -(\bar E - E)\,\dot\theta\; c\,u`}</TeX>
+            <TeX block>{String.raw`\dot E = \big(c\,u \,\textcolor{#9a9a9a}{-\, b\,\dot\theta}\big)\,\dot\theta \quad\Longrightarrow\quad \dot V = -(\bar E - E)\,\dot\theta\; c\,u`}</TeX>
           </li>
           <li>
             <p>
@@ -317,10 +359,13 @@ export function LyapunovDesign() {
             <TeX block>{String.raw`c\,u = \gamma\,(\bar E - E)\,\dot\theta \quad\Longrightarrow\quad \dot V = -\gamma\,(\bar E - E)^2\,\dot\theta^2 \;\le\; 0`}</TeX>
           </li>
         </ol>
-        <Bowl />
+        <div className="sketches">
+          <Orbits />
+          <Bowl />
+        </div>
       </div>
       <p className="takeaway">
-        Push in the direction of motion while the energy is too low, brake when it is too high. With friction the arm settles slightly lower, at E* = Ē − b/γ.
+        Push in the direction of motion while the energy is too low, brake when it is too high. The two pressures follow from u. With friction the arm settles slightly lower, at E* = Ē − b/γ.
       </p>
     </section>
   );

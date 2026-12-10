@@ -781,6 +781,29 @@ button.action.primary:hover {
   font-size: 24px;
 }
 
+.text-slide.design .sketches {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+.text-slide.design .sketches svg {
+  width: auto;
+  height: 285px;
+}
+
+.orbits .ring {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.orbits .goal {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
 .sheets {
   display: block;
   width: 100%;
