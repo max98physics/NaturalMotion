@@ -525,7 +525,19 @@ button.action.primary:hover {
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.025em;
-  margin: 200px 0 0;
+  margin: 18px 0 0;
+}
+
+.title-slide .author {
+  font-size: 54px;
+  font-weight: 500;
+  margin: 150px 0 0;
+}
+
+.title-slide .subtitle {
+  font-size: 40px;
+  color: var(--muted);
+  margin: 26px 0 0;
 }
 
 .title-slide .waves {

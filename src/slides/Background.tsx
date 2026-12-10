@@ -73,7 +73,9 @@ function Waves() {
 export function Background() {
   return (
     <section className="title-slide">
-      <h1>Maximilian Keim</h1>
+      <p className="author">Maximilian Keim</p>
+      <h1>Natural Motion</h1>
+      <p className="subtitle">Workshop on Machine Intelligence · JKU Linz</p>
       <Waves />
     </section>
   );
