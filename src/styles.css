@@ -705,6 +705,82 @@ button.action.primary:hover {
   margin: 0 0 1.1em;
 }
 
+/* Lyapunov design: three steps with one formula each, a bowl beside them */
+.text-slide.design .cols {
+  grid-template-columns: 1.45fr 0.75fr;
+  align-items: center;
+  gap: 56px;
+  margin-top: 30px;
+}
+
+.text-slide.design ol {
+  font-size: 1.2rem;
+}
+
+.text-slide.design li {
+  margin-bottom: 0.55em;
+  padding-left: 0.3em;
+}
+
+.text-slide.design li::marker {
+  color: var(--muted);
+}
+
+.text-slide.design li p {
+  margin: 0;
+}
+
+.text-slide.design li .katex-display {
+  margin: 0.35em 0 0.2em;
+  text-align: left;
+}
+
+.text-slide.design li .katex-display > .katex {
+  text-align: left;
+}
+
+.text-slide.design .takeaway {
+  margin-top: 26px;
+  max-width: 46em;
+}
+
+.bowl {
+  display: block;
+  width: 100%;
+}
+
+.bowl .axis,
+.bowl .tick {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.bowl .curve {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.bowl .roll {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 3;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+}
+
+.bowl .head,
+.bowl .ball {
+  fill: var(--series-1);
+}
+
+.bowl .lab {
+  fill: var(--ink);
+  font-size: 24px;
+}
+
 .sheets {
   display: block;
   width: 100%;

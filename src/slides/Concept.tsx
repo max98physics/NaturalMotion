@@ -3,6 +3,8 @@
  * has to be able to do (three small phase-plane sketches), and the open questions.
  */
 
+import { TeX } from "../components/ui";
+
 const W = 420;
 const H = 280;
 const CX = W / 2;
@@ -244,6 +246,82 @@ export function SwitchManifolds() {
         </div>
         <Sheets mode="switch" />
       </div>
+    </section>
+  );
+}
+
+/** Sketch for the Lyapunov slide: V over the energy, a bowl with its lowest point at the target. */
+function Bowl() {
+  const w = 560;
+  const h = 400;
+  const x0 = 60;
+  const y0 = 330;
+  const xe = 330; // target energy
+  const a = 0.0042;
+  const pts: string[] = [];
+  for (let x = 90; x <= 540; x += 6) pts.push(`${x},${(y0 - 12 - a * (x - xe) ** 2).toFixed(1)}`);
+  const bx = 150;
+  const by = y0 - 12 - a * (bx - xe) ** 2;
+  // the way down, drawn just inside the bowl
+  const roll: string[] = [];
+  for (let x = bx + 34; x <= xe - 34; x += 8) roll.push(`${x},${(y0 - 12 - a * (x - xe) ** 2 - 30).toFixed(1)}`);
+  return (
+    <svg className="bowl" viewBox={`0 0 ${w} ${h}`} role="img" aria-label="V is a bowl over the energy with its lowest point at the target energy">
+      <defs>
+        <marker id="bowl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" className="head" />
+        </marker>
+      </defs>
+      <path className="axis" d={`M${x0},${y0} H${w - 10} M${x0},${y0} V30`} />
+      <text className="lab" x={w - 14} y={y0 + 34} textAnchor="end">
+        energy E
+      </text>
+      <text className="lab" x={x0 + 14} y={44}>
+        V
+      </text>
+      <path className="tick" d={`M${xe},${y0 - 12} V${y0 + 8}`} />
+      <text className="lab" x={xe} y={y0 + 34} textAnchor="middle">
+        Ē
+      </text>
+      <polyline className="curve" points={pts.join(" ")} />
+      <polyline className="roll" points={roll.join(" ")} markerEnd="url(#bowl-arrow)" />
+      <circle className="ball" cx={bx} cy={by - 13} r={13} />
+    </svg>
+  );
+}
+
+/** After "2 Swing": how the energy controller is found, in three steps. */
+export function LyapunovDesign() {
+  return (
+    <section className="text-slide design">
+      <p className="kicker">2 Swing · where the controller comes from</p>
+      <h2>How the controller is found: Lyapunov design</h2>
+      <div className="cols">
+        <ol>
+          <li>
+            <p>
+              <strong>Measure the distance to the goal</strong> with one number that is zero only at the target energy.
+            </p>
+            <TeX block>{String.raw`V = \tfrac12\,(\bar E - E)^2 \;\ge\; 0`}</TeX>
+          </li>
+          <li>
+            <p>
+              <strong>See how the input changes it.</strong> The energy balance gives, without friction:
+            </p>
+            <TeX block>{String.raw`\dot E = c\,u\,\dot\theta \quad\Longrightarrow\quad \dot V = -(\bar E - E)\,\dot\theta\; c\,u`}</TeX>
+          </li>
+          <li>
+            <p>
+              <strong>Choose the input so that V can only fall.</strong> The simplest choice:
+            </p>
+            <TeX block>{String.raw`c\,u = \gamma\,(\bar E - E)\,\dot\theta \quad\Longrightarrow\quad \dot V = -\gamma\,(\bar E - E)^2\,\dot\theta^2 \;\le\; 0`}</TeX>
+          </li>
+        </ol>
+        <Bowl />
+      </div>
+      <p className="takeaway">
+        Push in the direction of motion while the energy is too low, brake when it is too high. With friction the arm settles slightly lower, at E* = Ē − b/γ.
+      </p>
     </section>
   );
 }
