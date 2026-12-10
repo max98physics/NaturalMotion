@@ -244,7 +244,7 @@ export function SwitchManifolds() {
             </li>
           </ol>
           <p className="next-step">
-            <span className="hl">My next step</span> Reproduce the results of the paper for a two-joint arm, then try the learning there.
+            <span className="hl">My next step</span> Reproduce the results of the paper for a two-joint arm and try to learn the transition between the two eigenmanifolds.
           </p>
         </div>
         <Sheets mode="switch" />
