@@ -349,7 +349,7 @@ export function LyapunovDesign() {
             <p>
               <strong>See how the input changes it.</strong> Take the energy balance and leave friction aside for now:
             </p>
-            <TeX block>{String.raw`\dot E = \big(c\,u \,\textcolor{#9a9a9a}{-\, b\,\dot\theta}\big)\,\dot\theta \quad\Longrightarrow\quad \dot{\tilde V} = -(\bar E - E)\,\dot\theta\; c\,u`}</TeX>
+            <TeX block>{String.raw`\dot E = c\,u\,\dot\theta \quad\Longrightarrow\quad \dot{\tilde V} = -(\bar E - E)\,\dot\theta\; c\,u`}</TeX>
           </li>
           <li>
             <p>
