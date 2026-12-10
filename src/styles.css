@@ -547,6 +547,27 @@ button.action.primary:hover {
   margin: 0 0 2px;
 }
 
+.text-slide .hl {
+  color: var(--series-2);
+  font-weight: 600;
+}
+
+.text-slide h2 .hl {
+  margin-left: 22px;
+  font-size: 0.5em;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.text-slide .next-step {
+  font-size: 1.25rem;
+  margin: 1.3em 0 0;
+}
+
+.text-slide .next-step .hl {
+  margin-right: 10px;
+}
+
 .text-slide .cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1037,4 +1058,27 @@ svg.teneax path.accent { fill: var(--tx-blue); }
 .phase-inset .caption {
   font-size: 0.8rem;
   margin-top: 4px;
+}
+
+/* Sources: where the code lives */
+.text-slide.papers .repo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  font-size: 1.05rem;
+  white-space: pre-wrap;
+}
+
+.text-slide.papers .repo svg {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

@@ -3,7 +3,7 @@ import { drawArm } from "../components/drawArm";
 import { LegendKey, Placeholder, Segmented, TeX } from "../components/ui";
 import { useAnimationLoop, useCanvas, useVisible } from "../lib/canvas";
 import { isoline, sampleGrid, strokeSegments } from "../lib/contour";
-import { clipToFrame, drawAxes, drawInvalidBands, fmt, makeFrame, polyline, sx, sy } from "../lib/plot";
+import { clipToFrame, drawAxes, drawInvalidBands, makeFrame, polyline, sx, sy } from "../lib/plot";
 import { usePalette } from "../lib/theme";
 import { DEFAULT_ARM, thetaMax } from "../physics/arm";
 import {
@@ -211,12 +211,6 @@ export function EnergyPumping() {
   });
   useEffect(drawFrame);
 
-  // mean energy over the last two 5 s windows: settled if they agree
-  const mean = (a: number[]) => a.reduce((s, e) => s + e, 0) / a.length;
-  const settled = run.failedAt === null ? mean(run.E.slice(-5000)) : NaN;
-  const before = run.failedAt === null ? mean(run.E.slice(-10000, -5000)) : NaN;
-  const isSettled = Math.abs(settled - before) < 0.03 * Math.max(settled, 0.05);
-
   return (
     <section id="energy">
       <h2>
@@ -233,7 +227,7 @@ export function EnergyPumping() {
           ]}
         />
         <TeX block>{String.raw`E = \tfrac12 m l^2\dot\theta^2 + \tfrac12 K\theta^2 + m g l\,(\cos\theta - 1),\qquad \dot E = (c\,u - b\,\dot\theta)\,\dot\theta`}</TeX>
-        <TeX block>{String.raw`c\,u = \gamma\,(\bar E - E)\,\dot\theta \quad\Longrightarrow\quad E \;\to\; \bar E - b/\gamma`}</TeX>
+        <TeX block>{String.raw`c\,u = \gamma\,(\bar E - E)\,\dot\theta`}</TeX>
       </div>
       <div className="figure" ref={wrap}>
         <div className="controls">
@@ -258,13 +252,6 @@ export function EnergyPumping() {
           <div>
             <canvas ref={arm.ref} className="plot" role="img" aria-label="Arm replaying the simulation" />
           </div>
-        </div>
-        <div className={`status ${run.failedAt !== null ? "fail" : isSettled ? "ok" : ""}`}>
-          {run.failedAt !== null
-            ? `Leaves the valid range after ${fmt(run.failedAt, 2)} s.`
-            : isSettled
-              ? `Settles at E ≈ ${fmt(settled, 3)} J.`
-              : `Not settled after ${T} s, E ≈ ${fmt(settled, 3)} J.`}
         </div>
         <div className="phase-inset">
           <canvas ref={phase.ref} className="plot" role="img" aria-label="Phase plane with one closed orbit per energy" />

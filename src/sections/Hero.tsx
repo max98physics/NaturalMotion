@@ -48,7 +48,7 @@ export function Hero() {
           ]}
         />
         <p className="footnote">
-          Every figure is computed in the browser with RK4, dt = 1 ms. Source code on{" "}
+          Source code on{" "}
           <a href="https://github.com/max98physics/NaturalMotion">GitHub</a>.
         </p>
       </div>

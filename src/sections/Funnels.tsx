@@ -3,11 +3,11 @@ import { drawArm } from "../components/drawArm";
 import { LegendKey, Placeholder, Segmented, TeX } from "../components/ui";
 import { useAnimationLoop, useCanvas, useVisible } from "../lib/canvas";
 import { isoline, sampleGrid, strokeSegments, type Grid } from "../lib/contour";
-import { clipToFrame, drawAxes, drawInvalidBands, fmt, makeFrame, marker, sx, sy } from "../lib/plot";
+import { clipToFrame, drawAxes, drawInvalidBands, makeFrame, marker, sx, sy } from "../lib/plot";
 import { alpha, usePalette } from "../lib/theme";
 import { useWorker } from "../lib/worker";
 import { DEFAULT_ARM as P, thetaMax } from "../physics/arm";
-import { lyapunov, makeBehaviours, prepares, simulateSwitching, type BehaviourId } from "../physics/funnels";
+import { lyapunov, makeBehaviours, simulateSwitching, type BehaviourId } from "../physics/funnels";
 import type { BasinResult, WorkerRequest } from "../workers/compute.worker";
 
 const TH: [number, number] = [-0.8, 0.8];
@@ -140,19 +140,6 @@ export function Funnels() {
   });
   useEffect(draw);
 
-  const edge = (from: BehaviourId, to: BehaviourId) => {
-    const ok = prepares(P, beh[from], beh[to]);
-    const v = lyapunov(P, beh[to], beh[from].thetaStar, 0);
-    return (
-      <span className="node" style={{ borderColor: ok ? pal.good : pal.critical }}>
-        {from} → {to}: Ṽ<sub>{to}</sub>({from}*) = {fmt(v, 3)} {ok ? "<" : ">"} c<sub>{to}</sub> = {fmt(beh[to].level, 3)} {ok ? "✓" : "✗"}
-      </span>
-    );
-  };
-
-  const switches = run.events.map((e) => `${e.to} at ${fmt(e.t, 2)} s`).join(", then ");
-  const outcome = run.failedAt === null ? "stays in the valid range" : `leaves the valid range at ${fmt(run.failedAt, 2)} s`;
-  const statusText = switches ? `Switches to ${switches}; ${outcome}.` : `The arm ${outcome}.`;
 
   return (
     <section id="funnels">
@@ -208,14 +195,6 @@ export function Funnels() {
           <div>
             <canvas ref={arm.ref} className="plot" role="img" aria-label="Arm during the switching" />
           </div>
-        </div>
-        <div className={`status ${run.failedAt === null ? "ok" : "fail"}`}>
-          {statusText}
-        </div>
-        <div className="prepares">
-          {edge("A", "B")}
-          {edge("A", "C")}
-          {edge("C", "B")}
         </div>
       </div>
     </section>

@@ -199,7 +199,6 @@ function Sheets({ mode }: { mode: "pull" | "switch" }) {
 export function ManyJoints() {
   return (
     <section className="text-slide beyond">
-      <p className="kicker">From the literature · not my own calculation</p>
       <h2>More joints: one surface per mode</h2>
       <div className="cols">
         <ul>
@@ -227,8 +226,9 @@ export function ManyJoints() {
 export function SwitchManifolds() {
   return (
     <section className="text-slide beyond">
-      <p className="kicker">What I want to work on · nothing computed yet</p>
-      <h2>Switching between eigenmanifolds</h2>
+      <h2>
+        Switching between eigenmanifolds <span className="hl">My main research question</span>
+      </h2>
       <div className="cols">
         <div>
           <p className="lead">Holding one mode and changing its energy is studied. How to change the mode is the open step.</p>
@@ -243,6 +243,9 @@ export function SwitchManifolds() {
               <strong>By shaping or learning.</strong> Move the surfaces with the pressures, or learn when to switch.
             </li>
           </ol>
+          <p className="next-step">
+            <span className="hl">My next step</span> Reproduce the results of the paper for a two-joint arm, then try the learning there.
+          </p>
         </div>
         <Sheets mode="switch" />
       </div>
@@ -336,8 +339,9 @@ function Orbits() {
 export function LyapunovDesign() {
   return (
     <section className="text-slide design">
-      <p className="kicker">2 Swing · where the controller comes from</p>
-      <h2>How the controller is found: Lyapunov design</h2>
+      <h2>
+        <span className="num">2.1</span>How the controller is found: Lyapunov design
+      </h2>
       <div className="cols">
         <ol>
           <li>
@@ -408,7 +412,7 @@ export function References() {
   ];
   return (
     <section className="text-slide papers">
-      <h2>The papers this builds on</h2>
+      <h2>Sources</h2>
       <ul>
         {papers.map((p) => (
           <li key={p.title}>
@@ -423,6 +427,12 @@ export function References() {
           </li>
         ))}
       </ul>
+      <p className="repo">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8.5 6.5 3 12l5.5 5.5M15.5 6.5 21 12l-5.5 5.5M13.5 4l-3 16" />
+        </svg>
+        Code and slides: <a href="https://github.com/max98physics/NaturalMotion">github.com/max98physics/NaturalMotion</a> (implemented by Claude)
+      </p>
     </section>
   );
 }

@@ -63,7 +63,7 @@ export function App() {
         <Slide title="TeneaX: the goal" section={TENEAX} bare>
           <TeneaxGoal />
         </Slide>
-        <Slide title="Lighthouse Studio" section={TENEAX} bare>
+        <Slide title="Lighthouse Studio" section={TENEAX} bare hidden>
           <LighthouseStudio />
         </Slide>
         <Slide title="TeneaX: current progress" section={TENEAX} bare>
@@ -73,7 +73,7 @@ export function App() {
           <TeneaxFuture />
         </Slide>
 
-        <Slide title="Natural Motion" section={MOTION}>
+        <Slide title="Natural Motion" section={MOTION} noDate>
           <Hero />
         </Slide>
         <Slide title="What do we need to be able to do?" section={MOTION}>
@@ -103,7 +103,7 @@ export function App() {
         <Slide title="Open questions" section={MOTION}>
           <OpenQuestions />
         </Slide>
-        <Slide title="Papers" section={MOTION}>
+        <Slide title="Sources" section={MOTION}>
           <References />
         </Slide>
 

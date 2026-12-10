@@ -16,6 +16,8 @@ interface SlideProps {
   hidden?: boolean;
   /** No padding: the content fills the whole 1920 x 1080 canvas. */
   bare?: boolean;
+  /** Leave out the date at the bottom of this slide. */
+  noDate?: boolean;
   children: ReactNode;
 }
 
@@ -150,7 +152,7 @@ export function Deck({ children, pdf }: { children: ReactNode; pdf?: Record<Them
     <>
       <div id="deck">
         {slides.map((s, i) => {
-          const { title, section, hidden, bare, children: content } = s.props;
+          const { title, section, hidden, bare, noDate, children: content } = s.props;
           const active = i === cur;
           const loaded = !hidden || visited.current.has(i);
           return (
@@ -188,7 +190,7 @@ export function Deck({ children, pdf }: { children: ReactNode; pdf?: Record<Them
                 <SlideActive.Provider value={active && !overview}>
                   {loaded ? content : <p className="slide-title-only">{title}</p>}
                 </SlideActive.Provider>
-                <p className="deck-date">{today}</p>
+                {!noDate && <p className="deck-date">{today}</p>}
               </div>
             </div>
           );
