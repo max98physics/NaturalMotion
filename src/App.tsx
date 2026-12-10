@@ -18,6 +18,7 @@ import { ThesisEddington, ThesisInference, ThesisQuestion, ThesisSimulation, The
 const BACKGROUND = "My background";
 const TENEAX = "TeneaX";
 const MOTION = "Natural Motion";
+const BACKUP = "Backup";
 
 // Ready-made PDFs of the deck in public/, one per theme. They are snapshots:
 // export them again after the slides change.
@@ -46,12 +47,6 @@ export function App() {
         </Slide>
         <Slide title="Thesis: the question" section={BACKGROUND}>
           <ThesisQuestion />
-        </Slide>
-        <Slide title="Thesis: Eddington bias" section={BACKGROUND} hidden>
-          <ThesisEddington />
-        </Slide>
-        <Slide title="Thesis: simulation" section={BACKGROUND} hidden>
-          <ThesisSimulation />
         </Slide>
         <Slide title="Thesis: thresholds" section={BACKGROUND}>
           <ThesisThreshold />
@@ -88,9 +83,6 @@ export function App() {
         <Slide title="2 Swing" section={MOTION}>
           <EnergyPumping />
         </Slide>
-        <Slide title="Lyapunov design" section={MOTION}>
-          <LyapunovDesign />
-        </Slide>
         <Slide title="3 Switch" section={MOTION}>
           <Funnels />
         </Slide>
@@ -105,6 +97,17 @@ export function App() {
         </Slide>
         <Slide title="Sources" section={MOTION}>
           <References />
+        </Slide>
+
+        {/* backup: after the last slide of the talk, for questions */}
+        <Slide title="Backup: Lyapunov design" section={BACKUP}>
+          <LyapunovDesign />
+        </Slide>
+        <Slide title="Backup: Eddington bias" section={BACKUP}>
+          <ThesisEddington />
+        </Slide>
+        <Slide title="Backup: simulation" section={BACKUP}>
+          <ThesisSimulation />
         </Slide>
 
         {/* not part of the talk: the pressure map and the double arm */}

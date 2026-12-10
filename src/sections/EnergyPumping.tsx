@@ -226,7 +226,6 @@ export function EnergyPumping() {
             "Above the energy of the valid-range edge the arm hits its limits",
           ]}
         />
-        <TeX block>{String.raw`E = \tfrac12 m l^2\dot\theta^2 + \tfrac12 K\theta^2 + m g l\,(\cos\theta - 1),\qquad \dot E = (c\,u - b\,\dot\theta)\,\dot\theta`}</TeX>
         <TeX block>{String.raw`c\,u = \gamma\,(\bar E - E)\,\dot\theta`}</TeX>
       </div>
       <div className="figure" ref={wrap}>
