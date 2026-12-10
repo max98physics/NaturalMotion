@@ -1005,3 +1005,13 @@ svg.teneax path.accent { fill: var(--tx-blue); }
 /* the logo has one file per theme */
 .logo-dark { opacity: var(--tx-logo-dark); }
 .logo-light { opacity: var(--tx-logo-light); }
+
+/* Swing: small phase plane under the example buttons */
+.phase-inset {
+  margin-top: 14px;
+}
+
+.phase-inset .caption {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
