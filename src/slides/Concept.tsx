@@ -266,7 +266,7 @@ function Bowl() {
   const roll: string[] = [];
   for (let x = bx + 34; x <= xe - 34; x += 8) roll.push(`${x},${(y0 - 12 - a * (x - xe) ** 2 - 30).toFixed(1)}`);
   return (
-    <svg className="bowl" viewBox={`0 0 ${w} ${h}`} role="img" aria-label="V is a bowl over the energy with its lowest point at the target energy">
+    <svg className="bowl" viewBox={`0 0 ${w} ${h}`} role="img" aria-label="The Lyapunov function is a bowl over the energy with its lowest point at the target energy">
       <defs>
         <marker id="bowl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" className="head" />
@@ -277,7 +277,7 @@ function Bowl() {
         energy E
       </text>
       <text className="lab" x={x0 + 14} y={44}>
-        V
+        Ṽ
       </text>
       <path className="tick" d={`M${xe},${y0 - 12} V${y0 + 8}`} />
       <text className="lab" x={xe} y={y0 + 34} textAnchor="middle">
@@ -344,19 +344,22 @@ export function LyapunovDesign() {
             <p>
               <strong>The natural motions are closed orbits, one per energy.</strong> Energy picks the motion, so measure the distance to the target energy:
             </p>
-            <TeX block>{String.raw`V = \tfrac12\,(\bar E - E)^2 \;\ge\; 0`}</TeX>
+            <TeX block>{String.raw`\tilde V = \tfrac12\,(\bar E - E)^2 \;\ge\; 0`}</TeX>
           </li>
           <li>
             <p>
               <strong>See how the input changes it.</strong> Take the energy balance and leave friction aside for now:
             </p>
-            <TeX block>{String.raw`\dot E = \big(c\,u \,\textcolor{#9a9a9a}{-\, b\,\dot\theta}\big)\,\dot\theta \quad\Longrightarrow\quad \dot V = -(\bar E - E)\,\dot\theta\; c\,u`}</TeX>
+            <TeX block>{String.raw`\dot E = \big(c\,u \,\textcolor{#9a9a9a}{-\, b\,\dot\theta}\big)\,\dot\theta \quad\Longrightarrow\quad \dot{\tilde V} = -(\bar E - E)\,\dot\theta\; c\,u`}</TeX>
           </li>
           <li>
             <p>
-              <strong>Choose the input so that V can only fall.</strong> The simplest choice:
+              <strong>
+                Choose the input so that <TeX>{String.raw`\tilde V`}</TeX> can only fall.
+              </strong>{" "}
+              The simplest choice:
             </p>
-            <TeX block>{String.raw`c\,u = \gamma\,(\bar E - E)\,\dot\theta \quad\Longrightarrow\quad \dot V = -\gamma\,(\bar E - E)^2\,\dot\theta^2 \;\le\; 0`}</TeX>
+            <TeX block>{String.raw`c\,u = \gamma\,(\bar E - E)\,\dot\theta \quad\Longrightarrow\quad \dot{\tilde V} = -\gamma\,(\bar E - E)^2\,\dot\theta^2 \;\le\; 0`}</TeX>
           </li>
         </ol>
         <div className="sketches">

@@ -145,7 +145,7 @@ export function Funnels() {
     const v = lyapunov(P, beh[to], beh[from].thetaStar, 0);
     return (
       <span className="node" style={{ borderColor: ok ? pal.good : pal.critical }}>
-        {from} → {to}: V<sub>{to}</sub>({from}*) = {fmt(v, 3)} {ok ? "<" : ">"} c<sub>{to}</sub> = {fmt(beh[to].level, 3)} {ok ? "✓" : "✗"}
+        {from} → {to}: Ṽ<sub>{to}</sub>({from}*) = {fmt(v, 3)} {ok ? "<" : ">"} c<sub>{to}</sub> = {fmt(beh[to].level, 3)} {ok ? "✓" : "✗"}
       </span>
     );
   };
@@ -169,7 +169,7 @@ export function Funnels() {
             "The funnel is a conservative estimate: compare it with the true basin found by simulation",
           ]}
         />
-        <TeX block>{String.raw`\mathcal F_i = \{\,V_i < c_i\,\},\qquad i \to j \ \text{ is safe if the goal of } i \text{ lies in } \mathcal F_j`}</TeX>
+        <TeX block>{String.raw`\mathcal F_i = \{\,\tilde V_i < c_i\,\},\qquad i \to j \ \text{ is safe if the goal of } i \text{ lies in } \mathcal F_j`}</TeX>
       </div>
       <div className="figure" ref={wrap}>
         <div className="controls">
