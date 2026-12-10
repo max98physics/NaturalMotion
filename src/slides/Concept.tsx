@@ -226,21 +226,16 @@ export function ManyJoints() {
 export function SwitchManifolds() {
   return (
     <section className="text-slide beyond">
-      <h2>
-        Switching between eigenmanifolds <span className="hl">My main research question</span>
-      </h2>
+      <h2>My main research questions</h2>
       <div className="cols">
         <div>
-          <p className="lead">Holding one mode and changing its energy is studied. How to change the mode is the open step.</p>
           <ol>
             <li>
-              <strong>Through the equilibrium.</strong> All surfaces meet there. Safe, but the momentum is lost.
+              <strong>How do you compute the eigenmanifolds, and can you learn them?</strong>
             </li>
             <li>
-              <strong>Through funnels,</strong> as on the single arm. The hard part: funnels in many dimensions.
-            </li>
-            <li>
-              <strong>By shaping or learning.</strong> Move the surfaces with the pressures, or learn when to switch.
+              <strong>How do you switch between them?</strong> I want to try different methods, also learning: through the equilibrium, through
+              funnels, or learning when to switch.
             </li>
           </ol>
           <p className="next-step">

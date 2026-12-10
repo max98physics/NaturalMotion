@@ -97,7 +97,7 @@ export function App() {
         <Slide title="More joints" section={MOTION}>
           <ManyJoints />
         </Slide>
-        <Slide title="Switching between eigenmanifolds" section={MOTION}>
+        <Slide title="My main research questions" section={MOTION}>
           <SwitchManifolds />
         </Slide>
         <Slide title="Open questions" section={MOTION}>
