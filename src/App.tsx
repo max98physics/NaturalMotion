@@ -47,10 +47,10 @@ export function App() {
         <Slide title="Thesis: the question" section={BACKGROUND}>
           <ThesisQuestion />
         </Slide>
-        <Slide title="Thesis: Eddington bias" section={BACKGROUND}>
+        <Slide title="Thesis: Eddington bias" section={BACKGROUND} hidden>
           <ThesisEddington />
         </Slide>
-        <Slide title="Thesis: simulation" section={BACKGROUND}>
+        <Slide title="Thesis: simulation" section={BACKGROUND} hidden>
           <ThesisSimulation />
         </Slide>
         <Slide title="Thesis: thresholds" section={BACKGROUND}>
