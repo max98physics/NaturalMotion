@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Deck, Slide } from "./deck/Deck";
 import type { Pressures } from "./physics/arm";
+import { CustomMotion } from "./sections/CustomMotion";
 import { EnergyPumping } from "./sections/EnergyPumping";
 import { EquilibriumMap } from "./sections/EquilibriumMap";
 import { Funnels } from "./sections/Funnels";
@@ -10,7 +11,7 @@ import { Modes } from "./sections/Modes";
 import { Outlook } from "./sections/Outlook";
 import { Standing } from "./sections/Standing";
 import { Background, Path } from "./slides/Background";
-import { FunnelDesign, LyapunovDesign, ManyJoints, OpenQuestions, References, SwitchManifolds, ThreeSkills } from "./slides/Concept";
+import { CustomMotions, FunnelDesign, LyapunovDesign, ManyJoints, OpenQuestions, References, SwitchManifolds, ThreeSkills } from "./slides/Concept";
 import { LighthouseStudio, TeneaxDefs, TeneaxFuture, TeneaxGoal, TeneaxProgress } from "./slides/Teneax";
 import { ThesisEddington, ThesisInference, ThesisQuestion, ThesisSimulation, ThesisThreshold } from "./slides/Thesis";
 
@@ -105,6 +106,12 @@ export function App() {
         </Slide>
         <Slide title="Backup: funnels" section={BACKUP}>
           <FunnelDesign />
+        </Slide>
+        <Slide title="Backup: custom motions" section={BACKUP}>
+          <CustomMotions />
+        </Slide>
+        <Slide title="Backup: custom motions, example" section={BACKUP}>
+          <CustomMotion />
         </Slide>
         <Slide title="Backup: Eddington bias" section={BACKUP}>
           <ThesisEddington />

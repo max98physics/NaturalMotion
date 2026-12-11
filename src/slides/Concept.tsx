@@ -444,6 +444,48 @@ export function FunnelDesign() {
   );
 }
 
+/** Backup: can the arm do motions other than its natural ones? An idea after the talk, not computed. */
+export function CustomMotions() {
+  return (
+    <section className="text-slide design custom-motions">
+      <p className="kicker">Idea after the talk · simulated on the next slide</p>
+      <h2>
+        <span className="num">2.2</span>Can the arm do custom motions?
+      </h2>
+      <ol>
+        <li>
+          <p>
+            <strong>Inside the natural family, almost for free.</strong> Three settings choose the motion, and the controller only replaces friction:
+          </p>
+          <ul>
+            <li>pressure sum → stiffness → how fast it swings</li>
+            <li>pressure difference at rest → where the swing is centred</li>
+            <li>target energy → how large the swing is</li>
+          </ul>
+        </li>
+        <li>
+          <p>
+            <strong>Any other closed orbit, at a price.</strong> Replace the energy by a function H whose level line is the orbit I want, and repeat the
+            Lyapunov design:
+          </p>
+          <TeX block>{String.raw`H = \tfrac12 a\,\dot\theta^2 + W(\theta), \qquad \tilde V = \tfrac12\,(\bar h - H)^2`}</TeX>
+          <TeX block>{String.raw`c\,u = \underbrace{K\theta - m g l\sin\theta + b\,\dot\theta - \tfrac{m l^2}{a}\,W'(\theta)}_{\text{replaces the arm's own potential by } W} \;+\; \underbrace{\gamma\,(\bar h - H)\,\dot\theta}_{\text{sets the level}} \quad\Longrightarrow\quad \dot{\tilde V} = -\tfrac{a\gamma}{m l^2}\,(\bar h - H)^2\,\dot\theta^2 \le 0`}</TeX>
+        </li>
+      </ol>
+      <p className="takeaway">
+        The first term never switches off, even on the target orbit, and it needs an exact model. Natural motions are the ones that cost nothing to keep. A
+        function of the energy alone gives nothing new: it has the same level lines. An orbit fixes the path, not the timing.
+      </p>
+      <p className="analogy">
+        <strong>A loose analogy:</strong> <TeX>{String.raw`\tilde V`}</TeX> is a squared error, and the arm itself runs a descent on it. In the coordinate H the
+        closed loop reads <TeX>{String.raw`\dot H = -\tfrac{a\gamma}{m l^2}\,\dot\theta^2\;\partial\tilde V/\partial H`}</TeX>: gradient descent with a step
+        size set by the speed. It is not an optimiser over the whole state. Only the level is driven; where on the orbit the arm is stays free, and nothing
+        happens while it stands still.
+      </p>
+    </section>
+  );
+}
+
 /** Last slide: the four papers the part on natural motion builds on. */
 export function References() {
   const papers = [
